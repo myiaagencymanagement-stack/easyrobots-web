@@ -3,134 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tu asistente de IA en 5 pasos · EasyRobots</title>
-<meta name="description" content="Guía gratuita: los 5 pasos para montar tu asistente de IA con Claude sin que se te caiga. Conectores, skills, tu propia web, el equipo de agentes y la memoria en GitHub, con prompts para copiar.">
-<!-- 2026-12-01 (Anais): ni la version negra original ("todo negro") ni una
-     clara de papel le gustaron, y las guias moradas le parecen "dibujo animado".
-     Pidio azul nocturno con toques de azul electrico, sin que se vea negra.
+<title>Tu asistente de IA en 5 pasos · Guía de instalación · EasyRobots</title>
+<meta name="description" content="Guía de instalación: los 5 pasos para montar tu asistente de IA con Claude. Conectores, skills, tu propia web, el equipo de agentes y la memoria en GitHub, con prompts para copiar.">
+<!-- 2026-12-01 (Anais): formato de documentacion tecnica, como Microsoft Learn.
+     Descartados ese mismo dia: la version negra ("todo negro"), una clara de
+     papel con Fraunces y una azul nocturno. Quiere algo formal, "como
+     documentacion oficial seria", sin letra decorativa: por eso esta guia NO
+     lleva Fraunces en los titulares (excepcion pedida por ella a la regla de
+     las paginas vivas). EasyRobots siempre arriba y la oferta solo al final.
      Sin PDF: es solo web. -->
 <style>
-  @font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-latin-wght-normal.woff2) format('woff2')}
-  @font-face{font-family:'Fraunces';font-style:italic;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-latin-wght-italic.woff2) format('woff2')}
-  @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-400-latin.woff2) format('woff2')}
-  @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-600-latin.woff2) format('woff2')}
-  /* Azul nocturno, no negro: el fondo es marino (#0D1F42) y lo iluminan dos
-     halos de azul electrico. Las tarjetas son un punto mas claras que el fondo. */
   :root{
-    --papel:#0D1F42; --blanco:#14295A; --tinta:#EEF3FC; --tinta-2:#A9B9D8;
-    --linea:rgba(132,168,255,.20); --azul:#4C8DFF; --azul-suave:rgba(47,111,255,.16); --verde:#4FD1A5; --verde-suave:rgba(79,209,165,.12);
-    --codigo:#0B1936;
+    --fondo:#FFFFFF; --lateral:#FAFAFA; --texto:#161616; --texto-2:#505050; --linea:#E0E0E0;
+    --azul:#0F5CC0; --azul-osc:#0B4A9C; --nota-fondo:#EBF3FC; --nota-borde:#0F5CC0;
+    --suger-fondo:#EAF5EA; --suger-borde:#107C10; --codigo:#F5F5F5; --cabecera:#0E1E3F;
   }
   *{box-sizing:border-box}
-  html{background:var(--papel)}
-  body{margin:0;color:var(--tinta);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;line-height:1.65;
-       background:
-         radial-gradient(900px 600px at 85% -5%, rgba(47,111,255,.38), transparent 60%),
-         radial-gradient(700px 500px at -10% 40%, rgba(47,111,255,.18), transparent 60%),
-         linear-gradient(180deg,#102552 0%,var(--papel) 45%,#0B1A38 100%);
-       background-attachment:fixed}
-  a{color:var(--azul)}
-  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
-  .nav-guias{display:flex;gap:10px 18px;align-items:center;padding:18px 0;font-size:.9em;border-bottom:1px solid var(--linea)}
-  .nav-guias a{text-decoration:none;font-weight:600}
-  .nav-guias .sep{color:var(--linea)}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{margin:0;background:var(--fondo);color:var(--texto);
+       font-family:"Segoe UI","Segoe UI Web",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+       font-size:16px;line-height:1.7}
+  a{color:var(--azul);text-decoration:none}
+  a:hover{text-decoration:underline}
 
-  h1,h2,h3{font-family:'Fraunces',Georgia,serif;color:var(--tinta);margin:0}
-  h1{font-size:50px;line-height:1.05;font-weight:500;letter-spacing:-.5px;margin:14px 0 18px}
-  h2{font-size:34px;line-height:1.12;font-weight:500;margin:6px 0 16px}
-  h3{font-size:21px;font-weight:560;margin:30px 0 10px}
-  h1 em,h2 em{font-style:italic;color:var(--azul)}
-  p{margin:0 0 14px}
-  .etiqueta{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--azul)}
+  /* Cabecera fija con la marca */
+  .cab{position:sticky;top:0;z-index:10;height:54px;background:var(--cabecera);color:#fff;display:flex;align-items:center;gap:16px;padding:0 24px}
+  .cab .marca{display:flex;align-items:center;gap:10px;color:#fff;font-weight:600;font-size:16px}
+  .cab .marca:hover{text-decoration:none}
+  .cab .sep{width:1px;height:22px;background:rgba(255,255,255,.3)}
+  .cab .seccion{color:#fff;font-size:15px}
+  .cab .der{margin-left:auto;display:flex;gap:20px;font-size:14px}
+  .cab .der a{color:#D6E2F7}
 
-  .portada{padding:64px 0 48px}
-  .entradilla{font-size:18.5px;color:var(--tinta-2);max-width:620px}
-  .indice{list-style:none;padding:0;margin:34px 0 0;border-top:1px solid var(--linea)}
-  .indice li{border-bottom:1px solid var(--linea)}
-  .indice a{display:flex;gap:18px;align-items:baseline;padding:14px 2px;text-decoration:none;color:var(--tinta)}
-  .indice .n{font-family:'Fraunces',serif;font-size:20px;color:var(--azul);min-width:28px}
-  .indice b{font-weight:600}
-  .indice span.d{color:var(--tinta-2)}
-  .indice li.destacado .n::after{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--azul);margin-left:6px;vertical-align:middle}
+  .marco{display:grid;grid-template-columns:270px minmax(0,1fr) 250px;max-width:1440px;margin:0 auto}
 
-  section.paso{background:linear-gradient(180deg,rgba(28,56,120,.72),rgba(20,41,90,.72));border:1px solid var(--linea);border-radius:18px;padding:40px 44px;margin:0 0 28px;
-               box-shadow:0 0 0 1px rgba(76,141,255,.06),0 24px 60px -30px rgba(47,111,255,.45)}
-  ol,ul{margin:6px 0 16px;padding-left:22px}
+  /* Indice izquierdo */
+  .lat{background:var(--lateral);border-right:1px solid var(--linea);padding:24px 16px 40px;position:sticky;top:54px;height:calc(100vh - 54px);overflow-y:auto;font-size:14.5px}
+  .lat .titulo{font-weight:600;color:var(--texto);padding:0 10px 10px}
+  .lat ul{list-style:none;margin:0;padding:0}
+  .lat li a{display:block;color:var(--texto);padding:7px 10px;border-radius:4px;line-height:1.45}
+  .lat li a:hover{background:#EDEDED;text-decoration:none}
+  .lat li a.activo{background:#E8E8E8;font-weight:600}
+  .lat ul ul a{padding-left:24px;color:var(--texto-2)}
+
+  /* Contenido */
+  main{padding:28px 48px 60px;min-width:0}
+  .ruta{font-size:14px;color:var(--texto-2);margin-bottom:18px}
+  .ruta a{color:var(--texto)}
+  .ruta span{margin:0 8px;color:#8A8A8A}
+  h1{font-size:40px;line-height:1.2;font-weight:600;margin:0 0 10px;letter-spacing:-.3px}
+  .meta{font-size:13.5px;color:var(--texto-2);margin-bottom:26px}
+  h2{font-size:28px;line-height:1.3;font-weight:600;margin:46px 0 14px;padding-top:6px}
+  h3{font-size:20px;font-weight:600;margin:30px 0 10px}
+  p{margin:0 0 16px}
+  ol,ul{margin:0 0 18px;padding-left:26px}
   li{margin-bottom:8px}
-  .caja{border-radius:12px;padding:16px 20px;margin:18px 0;font-size:15px}
-  .caja h4{margin:0 0 6px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:600}
-  .caja.nota{background:var(--azul-suave)}
-  .caja.nota h4{color:var(--azul)}
-  .caja.honesta{background:var(--verde-suave)}
-  .caja.honesta h4{color:var(--verde)}
-  .rotulo{font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--tinta-2);margin:20px 0 6px}
-  pre{background:var(--codigo);border:1px solid var(--linea);border-radius:12px;padding:16px 18px;margin:0 0 18px;
-      font-family:ui-monospace,'SFMono-Regular',Consolas,monospace;font-size:13.5px;line-height:1.6;color:var(--tinta);
-      white-space:pre-wrap;word-break:break-word}
-  code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--codigo);padding:1px 6px;border-radius:5px}
-  .boton{display:inline-block;font-size:.92em;font-weight:600;background:#2F6BFF;color:#fff;padding:1px 8px;border-radius:6px;white-space:nowrap}
-  .gratis{display:inline-block;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;padding:3px 8px;border-radius:6px;background:var(--verde-suave);color:var(--verde);vertical-align:middle;margin-left:6px}
-  .tabla{overflow-x:auto;margin:10px 0 16px}
-  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
-  th,td{border:1px solid var(--linea);padding:10px 12px;text-align:left;vertical-align:top}
-  th{background:rgba(47,111,255,.18);font-weight:600}
-  td.vacia{height:36px}
+  hr{border:0;border-top:1px solid var(--linea);margin:40px 0 0}
 
-  .cierre{padding:20px 0 40px}
-  .cta{background:linear-gradient(135deg,#1F5FE0 0%,#2F7BFF 100%);color:#fff;border-radius:18px;padding:30px 32px;margin-top:22px;box-shadow:0 20px 50px -20px rgba(47,111,255,.7)}
-  .cta h3{color:#fff;margin:0 0 8px}
-  .cta p{margin:0;color:#E6EEFF}
-  .pie{color:var(--tinta-2);font-size:13px;margin-top:28px}
-  .er-legal{text-align:center;font-size:13px;padding:18px 16px 28px;color:var(--tinta-2)}
-  .er-legal a{color:inherit}
+  .aviso{border:1px solid var(--nota-borde);background:var(--nota-fondo);border-radius:6px;padding:14px 20px;margin:20px 0}
+  .aviso .tit{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--nota-borde);margin-bottom:6px}
+  .aviso p:last-child{margin-bottom:0}
+  .aviso.sugerencia{border-color:var(--suger-borde);background:var(--suger-fondo)}
+  .aviso.sugerencia .tit{color:var(--suger-borde)}
 
-  @media (max-width:640px){
-    .wrap{padding:0 16px}
-    .portada{padding:40px 0 32px}
-    h1{font-size:38px} h2{font-size:27px} h3{font-size:19px}
-    .entradilla{font-size:17px}
-    section.paso{padding:26px 20px;border-radius:14px}
+  .codigo{border:1px solid var(--linea);border-radius:6px;margin:10px 0 22px;overflow:hidden}
+  .codigo .barra{display:flex;justify-content:space-between;align-items:center;background:#EFEFEF;border-bottom:1px solid var(--linea);padding:6px 14px;font-size:13px;color:var(--texto-2)}
+  .codigo button{font:inherit;font-size:13px;background:none;border:0;color:var(--azul);cursor:pointer;padding:2px 4px}
+  .codigo pre{margin:0;background:var(--codigo);padding:14px 16px;font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:14px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+  code{font-family:Consolas,Menlo,monospace;font-size:.92em;background:var(--codigo);border:1px solid var(--linea);padding:0 5px;border-radius:3px}
+  .ui{font-weight:600}
+
+  .tabla{overflow-x:auto;margin:6px 0 18px}
+  table{width:100%;border-collapse:collapse;font-size:15px;min-width:540px}
+  th,td{border-bottom:1px solid var(--linea);padding:10px 12px;text-align:left;vertical-align:top}
+  th{font-weight:600;border-bottom:2px solid #C8C8C8}
+  td.vacia{height:38px}
+
+  .oferta{border:1px solid var(--linea);border-left:4px solid var(--cabecera);border-radius:6px;padding:18px 22px;margin:28px 0 0;background:var(--lateral)}
+  .oferta .tit{font-weight:600;font-size:17px;margin-bottom:6px}
+  .oferta p{margin:0}
+  .pie-doc{font-size:13.5px;color:var(--texto-2);margin-top:28px}
+
+  /* Indice derecho */
+  .toc{padding:28px 24px;position:sticky;top:54px;height:calc(100vh - 54px);overflow-y:auto;font-size:14px}
+  .toc .titulo{font-size:18px;font-weight:600;margin-bottom:12px}
+  .toc ul{list-style:none;margin:0;padding:0;border-left:2px solid var(--linea)}
+  .toc li{margin:0}
+  .toc a{display:block;color:var(--texto-2);padding:5px 0 5px 12px;margin-left:-2px;border-left:2px solid transparent;line-height:1.45}
+  .toc a.activo{color:var(--texto);border-left-color:var(--azul)}
+  .toc .marca-toc{border-top:1px solid var(--linea);margin-top:22px;padding-top:16px;color:var(--texto-2);font-size:13px}
+
+  .legal{border-top:1px solid var(--linea);text-align:center;font-size:13px;color:var(--texto-2);padding:18px 16px 26px}
+  .legal a{color:inherit}
+
+  @media (max-width:1180px){ .marco{grid-template-columns:250px minmax(0,1fr)} .toc{display:none} }
+  @media (max-width:820px){
+    .marco{grid-template-columns:1fr} .lat{display:none}
+    main{padding:20px 16px 48px}
+    .cab{padding:0 16px} .cab .der{display:none}
+    h1{font-size:30px} h2{font-size:24px} h3{font-size:19px}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <nav class="nav-guias">
-    <a href="/guias/">← Todas las guías</a><span class="sep">|</span><a href="/">EasyRobots</a>
-  </nav>
+<header class="cab">
+  <a class="marca" href="/">
+    <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><line x1="20" y1="3" x2="20" y2="9" stroke="#B9C6E0" stroke-width="2"/><circle cx="20" cy="4" r="3" fill="#4C8DFF"/><rect x="5" y="9" width="30" height="24" rx="8" fill="#E7ECF5"/><rect x="9" y="14" width="22" height="13" rx="5" fill="#0E1E3F"/><rect x="13" y="17" width="4" height="7" rx="2" fill="#4C8DFF"/><rect x="23" y="17" width="4" height="7" rx="2" fill="#4C8DFF"/></svg>
+    EasyRobots
+  </a>
+  <span class="sep"></span>
+  <a class="seccion" href="/guias/" style="color:#fff">Guías</a>
+  <nav class="der"><a href="/guias/">Todas las guías</a><a href="/">easyrobots-ai.cloud</a></nav>
+</header>
 
-  <!-- PORTADA -->
-  <header class="portada">
-    <div class="etiqueta">Guía gratis · EasyRobots</div>
-    <h1>Tu asistente de IA en <em>5 pasos</em></h1>
-    <p class="entradilla">Lo que tienes que montar <b>antes</b> del asistente para que no se te caiga. Con los prompts para copiar y pegar, en el orden en que yo lo haría si empezara hoy.</p>
-    <ol class="indice">
-      <li><a href="#paso1"><span class="n">1</span><span><b>Conecta Claude</b> <span class="d">· a tu correo, documentos y hojas, y cuéntale tu negocio</span></span></a></li>
-      <li><a href="#paso2"><span class="n">2</span><span><b>Crea tus skills</b> <span class="d">· instrucciones fijas para las tareas que más tiempo te quitan</span></span></a></li>
-      <li><a href="#paso3"><span class="n">3</span><span><b>Tu propia web</b> <span class="d">· una herramienta tuya que hace esas tareas</span></span></a></li>
-      <li><a href="#paso4"><span class="n">4</span><span><b>El asistente</b> <span class="d">· un equipo de agentes al que das órdenes desde el móvil</span></span></a></li>
-      <li class="destacado"><a href="#paso5"><span class="n">5</span><span><b>La memoria</b> <span class="d">· el que casi nadie hace: tu mapa del negocio, guardado en GitHub</span></span></a></li>
-    </ol>
-  </header>
+<div class="marco">
 
-  <!-- PASO 1 -->
-  <section class="paso" id="paso1">
-    <div class="etiqueta">Paso 1 de 5</div>
-    <h2>Conecta <em>Claude</em></h2>
+  <aside class="lat" aria-label="Índice de la guía">
+    <div class="titulo">Tu asistente de IA en 5 pasos</div>
+    <ul>
+      <li><a href="#introduccion">Introducción</a></li>
+      <li><a href="#paso1">Paso 1. Conectar Claude</a>
+        <ul><li><a href="#paso1-conectores">Conectar tus herramientas</a></li><li><a href="#paso1-proyecto">Crear el proyecto de tu negocio</a></li></ul></li>
+      <li><a href="#paso2">Paso 2. Crear tus skills</a>
+        <ul><li><a href="#paso2-tareas">Apuntar tus tareas</a></li><li><a href="#paso2-skill">Convertir cada tarea en skill</a></li></ul></li>
+      <li><a href="#paso3">Paso 3. Tu propia web</a></li>
+      <li><a href="#paso4">Paso 4. El asistente</a></li>
+      <li><a href="#paso5">Paso 5. La memoria</a>
+        <ul><li><a href="#paso5-repo">Crear el repositorio</a></li><li><a href="#paso5-mapa">Escribir el mapa</a></li><li><a href="#paso5-subir">Subirlo a GitHub</a></li><li><a href="#paso5-claude">Conectarlo a Claude</a></li><li><a href="#paso5-uso">Uso diario</a></li></ul></li>
+      <li><a href="#siguientes">Siguientes pasos</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <div class="ruta"><a href="/">EasyRobots</a><span>›</span><a href="/guias/">Guías</a><span>›</span>Asistente de IA</div>
+    <h1>Tu asistente de IA en 5 pasos</h1>
+    <div class="meta">Guía de instalación · EasyRobots · Actualizado el 01/12/2026 · 15 minutos de lectura</div>
+
+    <p id="introduccion">Esta guía explica lo que hay que montar <b>antes</b> del asistente para que no se caiga, en el orden recomendado si se empieza hoy. Cada paso incluye los prompts para copiar y pegar.</p>
+
+    <div class="tabla"><table>
+      <tr><th>Paso</th><th>Qué se monta</th></tr>
+      <tr><td><a href="#paso1">1. Conectar Claude</a></td><td>Acceso a tu correo, documentos y hojas, y el contexto de tu negocio.</td></tr>
+      <tr><td><a href="#paso2">2. Crear tus skills</a></td><td>Instrucciones fijas para las tareas que más tiempo te quitan.</td></tr>
+      <tr><td><a href="#paso3">3. Tu propia web</a></td><td>Una herramienta tuya que hace esas tareas.</td></tr>
+      <tr><td><a href="#paso4">4. El asistente</a></td><td>Un equipo de agentes al que das órdenes desde el móvil.</td></tr>
+      <tr><td><a href="#paso5">5. La memoria</a></td><td>Tu mapa del negocio, guardado en GitHub. El paso que casi nadie hace.</td></tr>
+    </table></div>
+
+    <h3>Requisitos</h3>
+    <ul>
+      <li>Una cuenta de Claude (claude.ai). Algunas funciones dependen del plan.</li>
+      <li>Una cuenta de GitHub (gratuita) para el paso 5.</li>
+    </ul>
+
+    <!-- PASO 1 -->
+    <h2 id="paso1">Paso 1. Conectar Claude</h2>
     <p>Un asistente que no sabe nada de ti da respuestas genéricas. Lo primero es darle acceso a lo que ya usas y contarle de qué va tu negocio. Sin eso, todo lo demás se construye en el aire.</p>
 
-    <h3>1. Conecta tus herramientas</h3>
+    <h3 id="paso1-conectores">Conectar tus herramientas</h3>
     <ol>
-      <li>Entra en <b>claude.ai</b> (o en la app) y abre <b>Ajustes → Conectores</b>.</li>
+      <li>Entra en <b>claude.ai</b> (o en la app) y abre <span class="ui">Ajustes</span> &gt; <span class="ui">Conectores</span>.</li>
       <li>Conecta lo que uses a diario: <b>Gmail</b>, <b>Google Drive</b> (tus documentos y hojas de cálculo) y <b>Google Calendar</b>. Si trabajas con Microsoft, busca sus conectores.</li>
       <li>Pruébalo con algo sencillo: <i>«Busca en mi correo el último email de [cliente] y resúmemelo»</i>.</li>
     </ol>
-    <div class="caja nota"><h4>Ojo</h4>Qué conectores tienes depende de tu plan de Claude. Dale acceso solo a las cuentas que necesites, y nunca a datos de clientes que no debas compartir.</div>
+    <div class="aviso"><div class="tit">ⓘ Importante</div><p>Qué conectores tienes depende de tu plan de Claude. Dale acceso solo a las cuentas que necesites, y nunca a datos de clientes que no debas compartir.</p></div>
 
-    <h3>2. Crea un proyecto con el contexto de tu negocio</h3>
+    <h3 id="paso1-proyecto">Crear el proyecto de tu negocio</h3>
     <p>En Claude, crea un <b>Proyecto</b> llamado «Mi negocio». En sus instrucciones pegarás el documento que sale del prompt de abajo. A partir de ahí, todo lo que hables dentro del proyecto ya parte de quién eres.</p>
-    <div class="rotulo">Prompt · Entrevístame para crear el contexto de mi negocio</div>
+    <div class="codigo"><div class="barra"><span>Prompt · Entrevístame para crear el contexto de mi negocio</span><button type="button">Copiar</button></div>
 <pre>Quiero que me ayudes a escribir el documento de contexto de mi negocio, para que
 cualquier IA que lo lea entienda quién soy y cómo trabajo.
 
@@ -144,16 +185,13 @@ Hazme preguntas de una en una (no todas a la vez) sobre:
 
 Cuando tengas suficiente, escríbeme el documento en apartados cortos, en segunda
 persona ("Eres el asistente de..."), listo para pegarlo en las instrucciones de un
-proyecto. No inventes nada: si te falta un dato, pregúntamelo.</pre>
-  </section>
+proyecto. No inventes nada: si te falta un dato, pregúntamelo.</pre></div>
 
-  <!-- PASO 2 -->
-  <section class="paso" id="paso2">
-    <div class="etiqueta">Paso 2 de 5</div>
-    <h2>Crea tus <em>skills</em></h2>
+    <!-- PASO 2 -->
+    <h2 id="paso2">Paso 2. Crear tus skills</h2>
     <p>Una skill es una receta: instrucciones fijas que Claude sigue igual cada vez que haces esa tarea. Dedícale un día. Empieza apuntando qué te quita más tiempo.</p>
 
-    <h3>1. Apunta tus tareas</h3>
+    <h3 id="paso2-tareas">Apuntar tus tareas</h3>
     <div class="tabla"><table>
       <tr><th>Tarea</th><th>Horas a la semana</th><th>Con qué app la haces</th><th>¿Se hace siempre igual?</th></tr>
       <tr><td>Ej.: contestar correos de presupuesto</td><td>4 h</td><td>Gmail + Excel</td><td>Casi siempre</td></tr>
@@ -163,8 +201,8 @@ proyecto. No inventes nada: si te falta un dato, pregúntamelo.</pre>
     </table></div>
     <p>Elige las <b>3 que más horas suman y se hacen siempre igual</b>. Esas son tus primeras skills.</p>
 
-    <h3>2. Convierte cada tarea en una skill</h3>
-    <div class="rotulo">Prompt · Créame una skill (en Claude)</div>
+    <h3 id="paso2-skill">Convertir cada tarea en skill</h3>
+    <div class="codigo"><div class="barra"><span>Prompt · Créame una skill (en Claude)</span><button type="button">Copiar</button></div>
 <pre>Actúa como experto en crear skills de Claude. Quiero una skill para esta tarea:
 
 - Tarea: [p. ej. contestar emails pidiendo presupuesto]
@@ -175,16 +213,13 @@ proyecto. No inventes nada: si te falta un dato, pregúntamelo.</pre>
 
 Antes de escribirla, pregúntame lo que te falte. Después crea la skill con un nombre
 claro, una descripción que haga que se active cuando toca y las instrucciones paso a
-paso, y dime cómo instalarla.</pre>
-    <div class="caja nota"><h4>Dónde se activan</h4>En Claude, las skills se gestionan en <b>Ajustes → Capacidades</b>. Si usas otra IA, guarda el texto de la skill y pégalo al principio de la conversación: funciona igual, solo que tienes que pegarlo tú.</div>
-  </section>
+paso, y dime cómo instalarla.</pre></div>
+    <div class="aviso"><div class="tit">ⓘ Nota</div><p>En Claude, las skills se gestionan en <span class="ui">Ajustes</span> &gt; <span class="ui">Capacidades</span>. Si usas otra IA, guarda el texto de la skill y pégalo al principio de la conversación: funciona igual, solo que tienes que pegarlo tú.</p></div>
 
-  <!-- PASO 3 -->
-  <section class="paso" id="paso3">
-    <div class="etiqueta">Paso 3 de 5</div>
-    <h2>Tu propia <em>web</em></h2>
+    <!-- PASO 3 -->
+    <h2 id="paso3">Paso 3. Tu propia web</h2>
     <p>Con tus skills funcionando, el siguiente paso es tener una herramienta tuya donde esas tareas se hacen en un clic: un generador de presupuestos, un panel con tus pedidos, un formulario que te deja todo ordenado. Claude te la construye hablando.</p>
-    <div class="rotulo">Prompt · Constrúyeme mi herramienta</div>
+    <div class="codigo"><div class="barra"><span>Prompt · Constrúyeme mi herramienta</span><button type="button">Copiar</button></div>
 <pre>Quiero una herramienta web sencilla para mi negocio. Usa el contexto de mi negocio
 que ya tienes.
 
@@ -195,53 +230,44 @@ que ya tienes.
 - Cómo quiero que se vea: limpia, con mis colores [colores] y que funcione en el móvil.
 
 Empieza por la versión más simple que funcione. Enséñamela, y después la mejoramos
-juntos paso a paso.</pre>
-    <div class="caja honesta"><h4>Lo que nadie te cuenta</h4>Una herramienta que usas tú cuando la abres se hace en una tarde. Una que trabaje <b>sola</b>, aunque tú no estés (que conteste un WhatsApp a las 23:00, que mande el presupuesto en cuanto llega el email), necesita algo encendido siempre detrás: una automatización, un servidor y alguien que la mantenga. Empieza por la primera. Cuando te quede pequeña, ese es el momento de dar el salto.</div>
-  </section>
+juntos paso a paso.</pre></div>
+    <div class="aviso"><div class="tit">ⓘ Importante</div><p>Una herramienta que usas tú cuando la abres se hace en una tarde. Una que trabaje <b>sola</b>, aunque tú no estés (que conteste un WhatsApp a las 23:00, que mande el presupuesto en cuanto llega el email), necesita algo encendido siempre detrás: una automatización, un servidor y alguien que la mantenga. Empieza por la primera. Cuando te quede pequeña, ese es el momento de dar el salto.</p></div>
 
-  <!-- PASO 4 -->
-  <section class="paso" id="paso4">
-    <div class="etiqueta">Paso 4 de 5</div>
-    <h2>Ahora sí, <em>el asistente</em></h2>
+    <!-- PASO 4 -->
+    <h2 id="paso4">Paso 4. El asistente</h2>
     <p>Ahora tu asistente tiene base: conoce tu negocio (paso 1), sabe hacer tus tareas igual cada vez (paso 2) y tiene dónde hacerlas (paso 3). El «asistente» no es una sola IA que lo sabe todo: es un <b>equipo</b>, un agente por tipo de trabajo.</p>
-    <h3>Monta tu equipo</h3>
     <ul>
       <li><b>Un proyecto por área</b>: «Atención a clientes», «Presupuestos», «Contenido»… Cada uno con su contexto y sus skills.</li>
       <li><b>Instala la app de Claude en el móvil</b>. Tus proyectos, conectores y skills van contigo: le das órdenes desde el móvil igual que en el ordenador.</li>
       <li><b>Órdenes cortas y concretas</b>: <i>«Mira el correo de hoy y prepárame borradores para los que piden presupuesto»</i>.</li>
     </ul>
-    <div class="rotulo">Prompt · Ponle reglas a tu agente (instrucciones del proyecto)</div>
+    <div class="codigo"><div class="barra"><span>Prompt · Reglas de tu agente (instrucciones del proyecto)</span><button type="button">Copiar</button></div>
 <pre>Eres mi agente de [área]. Tu trabajo es [qué hace].
 - Antes de nada, lee el contexto de mi negocio y mi mapa (paso 5).
 - Usa siempre la skill [nombre] para [tarea].
 - Nunca envíes, borres ni pagues nada sin mi confirmación.
 - Si te falta información, pregúntame en vez de suponer.
-- Al terminar, dime en 3 líneas qué has hecho y qué queda pendiente.</pre>
-    <div class="caja nota"><h4>Por qué falla casi siempre aquí</h4>Quien empieza por este paso monta un asistente sin contexto, sin recetas y sin memoria. Funciona dos días y luego hay que explicarle todo otra vez. Y si cambias de herramienta, lo pierdes todo. Por eso existe el paso 5.</div>
-  </section>
+- Al terminar, dime en 3 líneas qué has hecho y qué queda pendiente.</pre></div>
+    <div class="aviso"><div class="tit">ⓘ Nota</div><p>Quien empieza por este paso monta un asistente sin contexto, sin recetas y sin memoria. Funciona dos días y luego hay que explicarle todo otra vez. Y si cambias de herramienta, lo pierdes todo. Por eso existe el paso 5.</p></div>
 
-  <!-- PASO 5 -->
-  <!-- 2026-12-01 (Anais): antes solo decia "guardalo en GitHub" y enseñaba la
-       plantilla del mapa; faltaba como se sube. Ahora va paso a paso, con los
-       botones tal como salen en GitHub (en ingles). Obsidian/Drive, como opcion. -->
-  <section class="paso" id="paso5">
-    <div class="etiqueta">Paso 5 de 5 · el que casi nadie hace</div>
-    <h2>La <em>memoria</em></h2>
-    <p>Tu contexto, tus skills y tus proyectos no pueden vivir solo dentro de una aplicación. Guárdalos en <b>archivos tuyos</b>. Yo tengo un <b>mapa de mi negocio</b>: cualquier IA que abro lo lee primero y ya sabe quién soy, qué vendo y qué tengo pendiente.</p>
+    <!-- PASO 5 -->
+    <h2 id="paso5">Paso 5. La memoria</h2>
+    <p>Tu contexto, tus skills y tus proyectos no pueden vivir solo dentro de una aplicación. Guárdalos en <b>archivos tuyos</b>. Un <b>mapa del negocio</b> hace que cualquier IA que abras lo lea primero y sepa quién eres, qué vendes y qué tienes pendiente.</p>
 
-    <h3>1. Crea tu repositorio en GitHub <span class="gratis">GRATIS</span></h3>
-    <p>Un repositorio es una carpeta en internet que guarda todas las versiones de tus archivos.</p>
+    <h3 id="paso5-repo">Crear el repositorio en GitHub</h3>
+    <p>Un repositorio es una carpeta en internet que guarda todas las versiones de tus archivos. Es gratuito.</p>
     <ol>
-      <li>Entra en <b>github.com</b> y pulsa <span class="boton">Sign up</span>. Pon tu email, una contraseña y un nombre de usuario. El plan gratis basta.</li>
-      <li>Arriba a la derecha, pulsa <span class="boton">+</span> → <span class="boton">New repository</span>.</li>
-      <li>Llámalo <code>mi-negocio</code> y marca <b>Private</b>. Es importante: así solo lo ves tú. Pulsa <span class="boton">Create repository</span>.</li>
+      <li>Entra en <b>github.com</b> y selecciona <span class="ui">Sign up</span>. Introduce tu email, una contraseña y un nombre de usuario. El plan gratuito es suficiente.</li>
+      <li>Arriba a la derecha, selecciona <span class="ui">+</span> &gt; <span class="ui">New repository</span>.</li>
+      <li>Llámalo <code>mi-negocio</code>, marca <span class="ui">Private</span> y selecciona <span class="ui">Create repository</span>.</li>
     </ol>
+    <div class="aviso"><div class="tit">ⓘ Importante</div><p>Marca siempre <span class="ui">Private</span>. Si el repositorio es público, cualquiera puede leer tu mapa.</p></div>
 
-    <h3>2. Escribe tu mapa</h3>
-    <div class="rotulo">Prompt · Rellena mi mapa</div>
+    <h3 id="paso5-mapa">Escribir el mapa</h3>
+    <div class="codigo"><div class="barra"><span>Prompt · Rellena mi mapa</span><button type="button">Copiar</button></div>
 <pre>Con el contexto de mi negocio que ya tienes, rellena esta plantilla de mapa.
-No inventes nada: lo que no sepas, déjalo entre corchetes y pregúntamelo al final.</pre>
-    <div class="rotulo">Plantilla · MAPA.md</div>
+No inventes nada: lo que no sepas, déjalo entre corchetes y pregúntamelo al final.</pre></div>
+    <div class="codigo"><div class="barra"><span>Plantilla · MAPA.md</span><button type="button">Copiar</button></div>
 <pre># MAPA DE MI NEGOCIO · actualizado: [fecha]
 
 ## Quién soy
@@ -264,46 +290,89 @@ No inventes nada: lo que no sepas, déjalo entre corchetes y pregúntamelo al fi
 - [fecha] · [decisión] · [por qué]
 
 ## Mis skills
-- [nombre]: [para qué sirve] · [dónde está el archivo]</pre>
+- [nombre]: [para qué sirve] · [dónde está el archivo]</pre></div>
 
-    <h3>3. Súbelo a GitHub</h3>
+    <h3 id="paso5-subir">Subirlo a GitHub</h3>
     <ol>
-      <li>En tu repositorio, pulsa <span class="boton">Add file</span> → <span class="boton">Create new file</span>.</li>
-      <li>En el nombre escribe <code>MAPA.md</code>, pega el mapa y pulsa <span class="boton">Commit changes</span>. <i>Commit</i> quiere decir «guardar».</li>
-      <li>Para tus skills, escribe en el nombre <code>skills/presupuestos.md</code>: la barra crea la carpeta sola. Pega la skill y guarda. Si ya las tienes en archivos, usa <span class="boton">Add file</span> → <span class="boton">Upload files</span> y arrástralos.</li>
-      <li>Para cambiar algo, abre el archivo, pulsa el <b>lápiz</b>, edítalo y vuelve a pulsar <span class="boton">Commit changes</span>. GitHub guarda cada versión: en <span class="boton">History</span> ves y recuperas cualquiera.</li>
+      <li>En tu repositorio, selecciona <span class="ui">Add file</span> &gt; <span class="ui">Create new file</span>.</li>
+      <li>En el nombre escribe <code>MAPA.md</code>, pega el mapa y selecciona <span class="ui">Commit changes</span>. <i>Commit</i> significa «guardar».</li>
+      <li>Para tus skills, escribe en el nombre <code>skills/presupuestos.md</code>: la barra crea la carpeta. Pega la skill y guarda. Si ya las tienes en archivos, usa <span class="ui">Add file</span> &gt; <span class="ui">Upload files</span> y arrástralos.</li>
+      <li>Para cambiar algo, abre el archivo, selecciona el icono del lápiz, edítalo y vuelve a seleccionar <span class="ui">Commit changes</span>.</li>
     </ol>
+    <div class="aviso sugerencia"><div class="tit">✓ Sugerencia</div><p>GitHub guarda cada versión. En <span class="ui">History</span> puedes ver cualquier versión anterior y recuperarla.</p></div>
 
-    <h3>4. Conéctalo a Claude</h3>
-    <ul>
-      <li>En tu proyecto de Claude, en los archivos del proyecto, pulsa <b>+</b> → <b>GitHub</b>, elige tu repositorio y marca <code>MAPA.md</code> y la carpeta <code>skills</code>.</li>
-      <li>Cuando cambies algo en GitHub, pulsa <b>sincronizar</b> en el proyecto para que Claude lea la versión nueva.</li>
-      <li>Si tu plan no tiene GitHub, descarga el archivo y súbelo a mano.</li>
-    </ul>
+    <h3 id="paso5-claude">Conectarlo a Claude</h3>
+    <ol>
+      <li>En tu proyecto de Claude, en los archivos del proyecto, selecciona <span class="ui">+</span> &gt; <span class="ui">GitHub</span>.</li>
+      <li>Elige tu repositorio y marca <code>MAPA.md</code> y la carpeta <code>skills</code>.</li>
+      <li>Cuando cambies algo en GitHub, selecciona <span class="ui">Sincronizar</span> en el proyecto para que Claude lea la versión nueva.</li>
+    </ol>
+    <div class="aviso"><div class="tit">ⓘ Nota</div><p>Si tu plan no incluye la integración con GitHub, descarga el archivo y súbelo al proyecto a mano.</p></div>
 
-    <h3>5. Cómo se usa</h3>
+    <h3 id="paso5-uso">Uso diario</h3>
     <ul>
       <li>En cualquier IA nueva, empieza con <i>«Lee este mapa antes de nada y trabaja a partir de él»</i>, y adjúntalo.</li>
-      <li>Cuando algo cambie (un precio, una decisión, una tarea hecha), pide: <i>«Dame mi mapa actualizado con lo que hemos decidido hoy»</i>. Lo pegas en GitHub con el lápiz y pulsas <span class="boton">Commit changes</span>.</li>
+      <li>Cuando algo cambie (un precio, una decisión, una tarea hecha), pide: <i>«Dame mi mapa actualizado con lo que hemos decidido hoy»</i>. Pégalo en GitHub con el lápiz y selecciona <span class="ui">Commit changes</span>.</li>
     </ul>
+    <div class="aviso"><div class="tit">ⓘ Alternativa a GitHub</div><p><b>Obsidian</b> (notas en tu ordenador, gratuito para uso personal) o una carpeta en <b>Google Drive</b> también sirven. Pierdes el historial de versiones, pero el mapa sigue siendo tuyo.</p></div>
+    <p>Resultado: si mañana cambias de herramienta, de ordenador o de IA, no pierdes nada. Abres el mapa y cualquier agente nuevo se acuerda de todo.</p>
 
-    <div class="caja nota"><h4>Si GitHub te da pereza</h4><b>Obsidian</b> (notas en tu ordenador, gratis para uso personal) o una carpeta en tu <b>Google Drive</b> también valen. Pierdes el historial de versiones, pero el mapa sigue siendo tuyo.</div>
-    <div class="caja honesta"><h4>El resultado</h4>Si mañana cambias de herramienta, de ordenador o de IA, no pierdes nada: abres el mapa y cualquier agente nuevo se acuerda de todo.</div>
-  </section>
-
-  <!-- CIERRE -->
-  <section class="cierre">
-    <div class="etiqueta">Y ahora</div>
-    <h2>Empieza por el <em>paso 1</em> hoy</h2>
+    <!-- CIERRE -->
+    <h2 id="siguientes">Siguientes pasos</h2>
     <p>No hace falta hacerlo todo esta semana. Conecta Claude y escribe el contexto de tu negocio hoy; dedica un día a las skills la semana que viene. El asistente llega solo cuando tiene base.</p>
-    <div class="cta">
-      <h3>¿Prefieres que te lo montemos?</h3>
+
+    <div class="oferta">
+      <div class="tit">¿Prefieres que te lo montemos?</div>
       <p>En EasyRobots montamos asistentes y automatizaciones para negocios: el contexto, las skills, la herramienta y lo que tiene que funcionar solo. Escríbenos por DM a <b>@easyrobots.ai</b> y lo vemos.</p>
     </div>
-    <p class="pie">Guía gratuita de EasyRobots · @easyrobots.ai · Las funciones y menús de Claude y GitHub pueden cambiar con el tiempo; si no encuentras algo, búscalo en su ayuda o pregúntaselo al propio Claude.</p>
-  </section>
+
+    <p class="pie-doc">Guía gratuita de EasyRobots. Las funciones y menús de Claude y GitHub pueden cambiar con el tiempo; si no encuentras algo, consulta su ayuda o pregúntaselo al propio Claude.</p>
+  </main>
+
+  <aside class="toc" aria-label="En este artículo">
+    <div class="titulo">En este artículo</div>
+    <ul>
+      <li><a href="#paso1">Paso 1. Conectar Claude</a></li>
+      <li><a href="#paso2">Paso 2. Crear tus skills</a></li>
+      <li><a href="#paso3">Paso 3. Tu propia web</a></li>
+      <li><a href="#paso4">Paso 4. El asistente</a></li>
+      <li><a href="#paso5">Paso 5. La memoria</a></li>
+      <li><a href="#siguientes">Siguientes pasos</a></li>
+    </ul>
+    <div class="marca-toc">Documentación de EasyRobots</div>
+  </aside>
 
 </div>
-<div class="er-legal"><a href="/impressum.html">Impressum / Aviso legal</a> &middot; <a href="/privacy.html">Privacidad y cookies</a></div>
+
+<div class="legal"><a href="/impressum.html">Impressum / Aviso legal</a> &middot; <a href="/privacy.html">Privacidad y cookies</a></div>
+
+<script>
+(function(){
+  // Boton "Copiar" de cada bloque de prompt.
+  document.querySelectorAll('.codigo button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pre = b.closest('.codigo').querySelector('pre');
+      if (!pre || !navigator.clipboard) return;
+      navigator.clipboard.writeText(pre.innerText).then(function(){
+        b.textContent = 'Copiado'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1500);
+      });
+    });
+  });
+  // Marca en el indice derecho la seccion que se esta leyendo.
+  var enlaces = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  if (!enlaces.length || !('IntersectionObserver' in window)) return;
+  var mapa = {};
+  enlaces.forEach(function(a){ mapa[a.getAttribute('href').slice(1)] = a; });
+  var obs = new IntersectionObserver(function(entradas){
+    entradas.forEach(function(e){
+      if (e.isIntersecting && mapa[e.target.id]) {
+        enlaces.forEach(function(a){ a.classList.remove('activo'); });
+        mapa[e.target.id].classList.add('activo');
+      }
+    });
+  }, { rootMargin: '-60px 0px -70% 0px' });
+  Object.keys(mapa).forEach(function(id){ var h = document.getElementById(id); if (h) obs.observe(h); });
+})();
+</script>
 </body>
 </html>
