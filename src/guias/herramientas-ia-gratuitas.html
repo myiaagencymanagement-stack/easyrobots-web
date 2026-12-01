@@ -4,7 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Herramientas IA Gratuitas | EasyRobots</title>
-    <style>
+    <style>  /* 2026-12-01 (Anais): formato dorado de la guia de Skills en todas las guias.
+     Fuentes servidas desde el dominio, no desde Google. */
+  @font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-latin-wght-normal.woff2) format('woff2')}
+  @font-face{font-family:'Fraunces';font-style:italic;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-latin-wght-italic.woff2) format('woff2')}
+  @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-400-latin.woff2) format('woff2')}
+  @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-500-latin.woff2) format('woff2')}
+  @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-600-latin.woff2) format('woff2')}
+  @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-700-latin.woff2) format('woff2')}
+  @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-800-latin.woff2) format('woff2')}
+
         * {
             margin: 0;
             padding: 0;
@@ -12,18 +21,11 @@
         }
 
         :root {
-            --primary: #1E88E5;
-            --primary-light: #42A5F5;
-            --primary-dark: #0D47A1;
-            --accent: #00E5FF;
-            --accent-alt: #1DE9B6;
-            --bg-dark: #0A0E27;
-            --bg-darker: #050812;
-            --bg-card: #0F1629;
-            --text-white: #FFFFFF;
-            --text-light: #B3BCC4;
-            --text-muted: #7A8490;
-            --border: #1A2332;
+            --primary: #c8901e; --primary-light: #f5c443; --primary-dark: #8a6312;
+            --accent: #f5c443; --accent-alt: #e8a317;
+            --bg-dark: #0e0d0b; --bg-darker: #0a0907; --bg-card: #17150f;
+            --text-white: #fbf6ea; --text-light: #d9d2c3; --text-muted: #9d9584; --border: #2e2a1e;
+            color-scheme: dark;
         }
 
         html {
@@ -31,8 +33,8 @@
         }
 
         body {
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-            background: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-dark) 50%, #0D0A1F 100%);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-dark) 50%, #0e0d0b 100%);
             min-height: 100vh;
             color: var(--text-white);
             padding: 0;
@@ -47,8 +49,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: radial-gradient(circle at 20% 50%, rgba(30, 136, 229, 0.08) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 80%, rgba(0, 229, 255, 0.05) 0%, transparent 50%);
+            background: radial-gradient(circle at 20% 50%, rgba(245, 196, 67, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(245, 196, 67, 0.05) 0%, transparent 50%);
             pointer-events: none;
             z-index: 0;
         }
@@ -89,7 +91,7 @@
 
         .nav-button {
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: white;
+            color: #17150f;
             padding: 12px 32px;
             border-radius: 8px;
             text-decoration: none;
@@ -99,13 +101,13 @@
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
             letter-spacing: 0.05em;
-            box-shadow: 0 4px 15px rgba(30, 136, 229, 0.2);
+            box-shadow: 0 4px 15px rgba(245, 196, 67, 0.2);
         }
 
         .nav-button:hover {
             background: linear-gradient(135deg, var(--primary-light), var(--primary));
             transform: translateY(-2px);
-            box-shadow: 0 12px 32px rgba(30, 136, 229, 0.35);
+            box-shadow: 0 12px 32px rgba(245, 196, 67, 0.35);
         }
 
         /* Header */
@@ -191,8 +193,8 @@
 
         /* Tool Card */
         .tool-card {
-            background: linear-gradient(135deg, rgba(15, 22, 41, 0.8) 0%, rgba(30, 136, 229, 0.05) 100%);
-            border: 1px solid rgba(30, 136, 229, 0.2);
+            background: linear-gradient(135deg, rgba(23, 21, 15, 0.8) 0%, rgba(245, 196, 67, 0.05) 100%);
+            border: 1px solid rgba(245, 196, 67, 0.2);
             border-radius: 16px;
             padding: 36px;
             transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
@@ -219,7 +221,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(30, 136, 229, 0.1) 0%, transparent 80%);
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(245, 196, 67, 0.1) 0%, transparent 80%);
             opacity: 0;
             transition: opacity 0.3s ease;
             pointer-events: none;
@@ -228,9 +230,9 @@
         .tool-card:hover {
             transform: translateY(-12px);
             border-color: var(--primary);
-            box-shadow: 0 30px 60px rgba(30, 136, 229, 0.2),
+            box-shadow: 0 30px 60px rgba(245, 196, 67, 0.2),
                         inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            background: linear-gradient(135deg, rgba(15, 22, 41, 0.9) 0%, rgba(30, 136, 229, 0.1) 100%);
+            background: linear-gradient(135deg, rgba(23, 21, 15, 0.9) 0%, rgba(245, 196, 67, 0.1) 100%);
         }
 
         .tool-card:hover::before {
@@ -262,14 +264,14 @@
         }
 
         .tool-category {
-            background: linear-gradient(135deg, rgba(30, 136, 229, 0.15), rgba(0, 229, 255, 0.1));
+            background: linear-gradient(135deg, rgba(245, 196, 67, 0.15), rgba(245, 196, 67, 0.1));
             color: var(--accent);
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.65em;
             font-weight: 700;
             white-space: nowrap;
-            border: 1px solid rgba(0, 229, 255, 0.3);
+            border: 1px solid rgba(245, 196, 67, 0.3);
             letter-spacing: 0.05em;
             text-transform: uppercase;
         }
@@ -284,7 +286,7 @@
         }
 
         .tool-use {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.08), rgba(29, 233, 182, 0.05));
+            background: linear-gradient(135deg, rgba(245, 196, 67, 0.08), rgba(245, 196, 67, 0.05));
             padding: 16px 18px;
             border-radius: 12px;
             font-size: 0.85em;
@@ -309,7 +311,7 @@
             justify-content: center;
             gap: 8px;
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: white;
+            color: #17150f;
             padding: 13px 26px;
             border-radius: 8px;
             text-decoration: none;
@@ -319,13 +321,13 @@
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
             letter-spacing: 0.04em;
-            box-shadow: 0 8px 20px rgba(30, 136, 229, 0.25);
+            box-shadow: 0 8px 20px rgba(245, 196, 67, 0.25);
         }
 
         .tool-button:hover {
             background: linear-gradient(135deg, var(--primary-light), var(--primary));
             transform: translateY(-2px);
-            box-shadow: 0 14px 35px rgba(30, 136, 229, 0.4);
+            box-shadow: 0 14px 35px rgba(245, 196, 67, 0.4);
         }
 
 
@@ -407,7 +409,9 @@
                 transform: translateY(0);
             }
         }
-    </style>
+    
+  h1,h2,h3,.logo,.tool-name{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:0;}
+</style>
 </head>
 <body>
     <div class="container">
