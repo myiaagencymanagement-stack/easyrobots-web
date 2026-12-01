@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu asistente de IA en 5 pasos · EasyRobots</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,800;1,900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0C0D11; --panel: #16171E; --panel2: #1E2029; --line: #2E3140;
+    --text: #F5F2EA; --dim: #9A9DAA; --acc: #FFD43B; --ok: #3DDC84;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Inter Tight", system-ui, sans-serif; font-size: 15.5px; line-height: 1.55;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { max-width: 820px; margin: 0 auto; padding: 56px 48px; }
+  .kicker { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: 3px; color: var(--acc); text-transform: uppercase; }
+  h1 { font-size: 52px; line-height: 1.02; letter-spacing: -1.5px; margin: 14px 0 18px; font-weight: 800; }
+  h2 { font-size: 34px; line-height: 1.08; letter-spacing: -0.8px; margin: 10px 0 14px; font-weight: 800; }
+  h3 { font-size: 18px; margin: 26px 0 8px; font-weight: 700; }
+  em.k { font-family: "Playfair Display", serif; font-style: italic; font-weight: 900; color: var(--acc); letter-spacing: 0; }
+  p { margin: 0 0 12px; }
+  .lead { font-size: 18px; color: #DAD7CF; max-width: 640px; }
+  .by { margin-top: 26px; display: flex; align-items: center; gap: 12px; color: var(--dim); font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+  .logo { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--acc); background: var(--panel2); display: grid; place-items: center; }
+
+  .cover { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; }
+  .steps { display: grid; gap: 10px; margin-top: 34px; }
+  .step-row { display: flex; align-items: center; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+  .num { font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--acc); font-size: 14px; min-width: 28px; }
+  .step-row b { font-size: 17px; }
+  .step-row span { color: var(--dim); }
+  .step-row.five { border: 2px dashed var(--acc); }
+
+  section.step { break-before: page; page-break-before: always; padding-top: 8px; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 16px 0; }
+  .box.note { border-left: 4px solid var(--acc); }
+  .box.honest { border-left: 4px solid var(--ok); }
+  .box h4 { margin: 0 0 6px; font-size: 13px; font-family: "IBM Plex Mono", monospace; letter-spacing: 2px; color: var(--acc); text-transform: uppercase; font-weight: 600; }
+  .box.honest h4 { color: var(--ok); }
+  ol, ul { margin: 6px 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  pre {
+    background: #101116; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px;
+    font-family: "IBM Plex Mono", monospace; font-size: 12.5px; line-height: 1.6; color: #E9E6DE;
+    white-space: pre-wrap; word-break: break-word; margin: 10px 0 16px; break-inside: avoid;
+  }
+  .pre-label { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--dim); margin-top: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--panel2); font-weight: 700; }
+  td.blank { height: 34px; }
+  .tag { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 11px; padding: 3px 8px; border-radius: 6px; background: var(--ok); color: #0C0D11; font-weight: 600; letter-spacing: 1px; }
+  .end { break-before: page; page-break-before: always; text-align: left; }
+  .cta { margin-top: 22px; background: #F3F0E8; color: #0C0D11; border-radius: 18px; padding: 24px 26px; }
+  .cta b { font-size: 20px; }
+  .foot { margin-top: 40px; color: var(--dim); font-size: 12.5px; font-family: "IBM Plex Mono", monospace; }
+  @page { size: A4; margin: 14mm 12mm; background: #0C0D11; }
+  @media print { .page { padding: 0 4px; max-width: none; } .cover { min-height: 250mm; } }
+  @media (max-width: 600px) { .page { padding: 36px 16px; } h1 { font-size: 38px; } h2 { font-size: 28px; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- PORTADA -->
+  <div class="cover">
+    <div class="kicker">Guía gratis · EasyRobots</div>
+    <h1>Tu asistente de IA<br>en <em class="k">5 pasos</em></h1>
+    <p class="lead">Lo que tienes que montar <b>antes</b> del asistente para que no se te caiga. Con los prompts para copiar y pegar, en el orden en que yo lo haría si empezara hoy.</p>
+    <div class="steps">
+      <div class="step-row"><span class="num">01</span><div><b>Conecta Claude</b> <span>· a tu correo, documentos y hojas, y cuéntale tu negocio</span></div></div>
+      <div class="step-row"><span class="num">02</span><div><b>Crea tus skills</b> <span>· instrucciones fijas para las tareas que más tiempo te quitan</span></div></div>
+      <div class="step-row"><span class="num">03</span><div><b>Tu propia web</b> <span>· una herramienta tuya que hace esas tareas</span></div></div>
+      <div class="step-row"><span class="num">04</span><div><b>El asistente</b> <span>· un equipo de agentes al que das órdenes desde el móvil</span></div></div>
+      <div class="step-row five"><span class="num">05</span><div><b>La memoria</b> <span>· el que casi nadie hace: tu mapa del negocio en archivos tuyos</span></div></div>
+    </div>
+    <div class="by"><div class="logo"><svg width="24" height="24" viewBox="0 0 40 40"><line x1="20" y1="3" x2="20" y2="9" stroke="#B9B5AC" stroke-width="2"/><circle cx="20" cy="4" r="3" fill="#FFD43B"/><rect x="5" y="9" width="30" height="24" rx="8" fill="#E7E3DA"/><rect x="9" y="14" width="22" height="13" rx="5" fill="#15161C"/><rect x="13" y="17" width="4" height="7" rx="2" fill="#FFD43B"/><rect x="23" y="17" width="4" height="7" rx="2" fill="#FFD43B"/></svg></div>De parte de EasyRobots · @easyrobots.ai</div>
+  </div>
+
+  <!-- PASO 1 -->
+  <section class="step">
+    <div class="kicker">Paso 01 / 05</div>
+    <h2>Conecta <em class="k">Claude</em></h2>
+    <p>Un asistente que no sabe nada de ti da respuestas genéricas. Lo primero es darle acceso a lo que ya usas y contarle de qué va tu negocio. Sin eso, todo lo demás se construye en el aire.</p>
+
+    <h3>1. Conecta tus herramientas</h3>
+    <ol>
+      <li>Entra en <b>claude.ai</b> (o en la app) y abre <b>Ajustes → Conectores</b>.</li>
+      <li>Conecta lo que uses a diario: <b>Gmail</b>, <b>Google Drive</b> (tus documentos y hojas de cálculo) y <b>Google Calendar</b>. Si trabajas con Microsoft, busca sus conectores.</li>
+      <li>Pruébalo con algo sencillo: <i>«Busca en mi correo el último email de [cliente] y resúmemelo»</i>.</li>
+    </ol>
+    <div class="box note"><h4>Ojo</h4>Qué conectores tienes depende de tu plan de Claude. Dale acceso solo a las cuentas que necesites, y nunca a datos de clientes que no debas compartir.</div>
+
+    <h3>2. Crea un proyecto con el contexto de tu negocio</h3>
+    <p>En Claude, crea un <b>Proyecto</b> llamado «Mi negocio». En sus instrucciones pegarás el documento que sale del prompt de abajo. A partir de ahí, todo lo que hables dentro del proyecto ya parte de quién eres.</p>
+    <div class="pre-label">PROMPT · Entrevístame para crear el contexto de mi negocio</div>
+<pre>Quiero que me ayudes a escribir el documento de contexto de mi negocio, para que
+cualquier IA que lo lea entienda quién soy y cómo trabajo.
+
+Hazme preguntas de una en una (no todas a la vez) sobre:
+- Qué hago, a quién y dónde.
+- Qué vendo, a qué precio y qué es lo que más me deja.
+- Cómo es mi cliente ideal y qué le preocupa.
+- Cómo hablo con mis clientes (tono, palabras que uso y que no).
+- Qué herramientas uso en el día a día.
+- Mis objetivos de los próximos 3 meses.
+
+Cuando tengas suficiente, escríbeme el documento en apartados cortos, en segunda
+persona ("Eres el asistente de..."), listo para pegarlo en las instrucciones de un
+proyecto. No inventes nada: si te falta un dato, pregúntamelo.</pre>
+  </section>
+
+  <!-- PASO 2 -->
+  <section class="step">
+    <div class="kicker">Paso 02 / 05</div>
+    <h2>Crea tus <em class="k">skills</em></h2>
+    <p>Una skill es una receta: instrucciones fijas que Claude sigue igual cada vez que haces esa tarea. Dedícale un día. Empieza apuntando qué te quita más tiempo.</p>
+
+    <h3>1. Apunta tus tareas</h3>
+    <table>
+      <tr><th>Tarea</th><th>Horas a la semana</th><th>Con qué app la haces</th><th>¿Se hace siempre igual?</th></tr>
+      <tr><td>Ej.: contestar correos de presupuesto</td><td>4 h</td><td>Gmail + Excel</td><td>Casi siempre</td></tr>
+      <tr><td class="blank"></td><td></td><td></td><td></td></tr>
+      <tr><td class="blank"></td><td></td><td></td><td></td></tr>
+      <tr><td class="blank"></td><td></td><td></td><td></td></tr>
+      <tr><td class="blank"></td><td></td><td></td><td></td></tr>
+    </table>
+    <p>Elige las <b>3 que más horas suman y se hacen siempre igual</b>. Esas son tus primeras skills.</p>
+
+    <h3>2. Convierte cada tarea en una skill</h3>
+    <div class="pre-label">PROMPT · Créame una skill (en Claude)</div>
+<pre>Actúa como experto en crear skills de Claude. Quiero una skill para esta tarea:
+
+- Tarea: [p. ej. contestar emails pidiendo presupuesto]
+- Cuándo la hago: [p. ej. cuando llega un email preguntando precios]
+- Cómo la hago ahora, paso a paso: [explícalo como si se lo contaras a alguien nuevo]
+- Qué tiene que salir al final: [p. ej. un borrador de respuesta con precio y siguiente paso]
+- Lo que nunca debe hacer: [p. ej. enviar nada sin que yo lo revise, inventar precios]
+
+Antes de escribirla, pregúntame lo que te falte. Después crea la skill con un nombre
+claro, una descripción que haga que se active cuando toca y las instrucciones paso a
+paso, y dime cómo instalarla.</pre>
+    <div class="box note"><h4>Dónde se activan</h4>En Claude, las skills se gestionan en <b>Ajustes → Capacidades</b>. Si usas otra IA, guarda el texto de la skill y pégalo al principio de la conversación: funciona igual, solo que tienes que pegarlo tú.</div>
+  </section>
+
+  <!-- PASO 3 -->
+  <section class="step">
+    <div class="kicker">Paso 03 / 05</div>
+    <h2>Tu propia <em class="k">web</em></h2>
+    <p>Con tus skills funcionando, el siguiente paso es tener una herramienta tuya donde esas tareas se hacen en un clic: un generador de presupuestos, un panel con tus pedidos, un formulario que te deja todo ordenado. Claude te la construye hablando.</p>
+    <div class="pre-label">PROMPT · Constrúyeme mi herramienta</div>
+<pre>Quiero una herramienta web sencilla para mi negocio. Usa el contexto de mi negocio
+que ya tienes.
+
+- Qué tiene que hacer: [p. ej. generar presupuestos: elijo servicios, pone precios,
+  calcula el total con IVA y me deja copiarlo o descargarlo]
+- Quién la va a usar: [yo / mi equipo / mis clientes]
+- Qué datos tiene que pedir: [lista]
+- Cómo quiero que se vea: limpia, con mis colores [colores] y que funcione en el móvil.
+
+Empieza por la versión más simple que funcione. Enséñamela, y después la mejoramos
+juntos paso a paso.</pre>
+    <div class="box honest"><h4>Lo que nadie te cuenta</h4>Una herramienta que usas tú cuando la abres se hace en una tarde. Una que trabaje <b>sola</b>, aunque tú no estés (que conteste un WhatsApp a las 23:00, que mande el presupuesto en cuanto llega el email), necesita algo encendido siempre detrás: una automatización, un servidor y alguien que la mantenga. Empieza por la primera. Cuando te quede pequeña, ese es el momento de dar el salto.</div>
+  </section>
+
+  <!-- PASO 4 -->
+  <section class="step">
+    <div class="kicker">Paso 04 / 05</div>
+    <h2>Ahora sí, <em class="k">el asistente</em></h2>
+    <p>Ahora tu asistente tiene base: conoce tu negocio (paso 1), sabe hacer tus tareas igual cada vez (paso 2) y tiene dónde hacerlas (paso 3). El «asistente» no es una sola IA que lo sabe todo: es un <b>equipo</b>, un agente por tipo de trabajo.</p>
+    <h3>Monta tu equipo</h3>
+    <ul>
+      <li><b>Un proyecto por área</b>: «Atención a clientes», «Presupuestos», «Contenido»… Cada uno con su contexto y sus skills.</li>
+      <li><b>Instala la app de Claude en el móvil</b>. Tus proyectos, conectores y skills van contigo: le das órdenes desde el móvil igual que en el ordenador.</li>
+      <li><b>Órdenes cortas y concretas</b>: <i>«Mira el correo de hoy y prepárame borradores para los que piden presupuesto»</i>.</li>
+    </ul>
+    <div class="pre-label">PROMPT · Ponle reglas a tu agente (instrucciones del proyecto)</div>
+<pre>Eres mi agente de [área]. Tu trabajo es [qué hace].
+- Antes de nada, lee el contexto de mi negocio y mi mapa (paso 5).
+- Usa siempre la skill [nombre] para [tarea].
+- Nunca envíes, borres ni pagues nada sin mi confirmación.
+- Si te falta información, pregúntame en vez de suponer.
+- Al terminar, dime en 3 líneas qué has hecho y qué queda pendiente.</pre>
+    <div class="box note"><h4>Por qué falla casi siempre aquí</h4>Quien empieza por este paso monta un asistente sin contexto, sin recetas y sin memoria. Funciona dos días y luego hay que explicarle todo otra vez. Y si cambias de herramienta, lo pierdes todo. Por eso existe el paso 5.</div>
+  </section>
+
+  <!-- PASO 5 -->
+  <section class="step">
+    <div class="kicker">Paso 05 / 05 · el que casi nadie hace</div>
+    <h2>La <em class="k">memoria</em></h2>
+    <p>Tu contexto, tus skills y tus proyectos no pueden vivir solo dentro de una aplicación. Guárdalos en <b>archivos tuyos</b>. Yo tengo un <b>mapa de mi negocio</b>: cualquier IA que abro lo lee primero y ya sabe quién soy, qué vendo y qué tengo pendiente.</p>
+
+    <h3>1. Dónde guardarlo <span class="tag">GRATIS</span></h3>
+    <ul>
+      <li><b>GitHub</b>: un repositorio <b>privado</b>, gratis. Tienes historial de cambios y puedes recuperar cualquier versión.</li>
+      <li><b>Obsidian</b>: notas en tu ordenador, gratis para uso personal. Si lo prefieres más sencillo, una carpeta en tu Drive también vale.</li>
+    </ul>
+
+    <h3>2. Plantilla de tu mapa (MAPA.md)</h3>
+<pre># MAPA DE MI NEGOCIO · actualizado: [fecha]
+
+## Quién soy
+[Qué hago, a quién, desde cuándo, en qué me diferencio]
+
+## Qué vendo
+| Producto / servicio | Precio | Para quién |
+|---|---|---|
+
+## Cómo hablo
+[Tono, palabras que uso y que no, ejemplos de mensajes míos]
+
+## Herramientas y dónde vive cada cosa
+[Correo, facturación, web, redes… y dónde está cada documento importante]
+
+## Qué tengo pendiente
+- [ ] [tarea] · [fecha]
+
+## Decisiones tomadas (para no volver a discutirlas)
+- [fecha] · [decisión] · [por qué]
+
+## Mis skills
+- [nombre]: [para qué sirve] · [dónde está el archivo]</pre>
+
+    <h3>3. Cómo se usa</h3>
+    <ul>
+      <li>Súbelo a las instrucciones o archivos de tus proyectos de Claude.</li>
+      <li>En cualquier IA nueva, empieza con: <i>«Lee este mapa antes de nada y trabaja a partir de él»</i>, y adjúntalo.</li>
+      <li>Cada vez que algo cambie (un precio, una decisión, una tarea hecha), actualízalo. Puedes pedírselo a la propia IA: <i>«Actualiza mi mapa con lo que hemos decidido hoy»</i>.</li>
+    </ul>
+    <div class="box honest"><h4>El resultado</h4>Si mañana cambias de herramienta, de ordenador o de IA, no pierdes nada: abres el mapa y cualquier agente nuevo se acuerda de todo.</div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="end">
+    <div class="kicker">Y ahora</div>
+    <h2>Empieza por el <em class="k">paso 1</em> hoy</h2>
+    <p>No hace falta hacerlo todo esta semana. Conecta Claude y escribe el contexto de tu negocio hoy; dedica un día a las skills la semana que viene. El asistente llega solo cuando tiene base.</p>
+    <div class="cta">
+      <b>¿Prefieres que te lo montemos?</b>
+      <p style="margin:8px 0 0">En EasyRobots montamos asistentes y automatizaciones para negocios: el contexto, las skills, la herramienta y lo que tiene que funcionar solo. Escríbenos por DM a <b>@easyrobots.ai</b> y lo vemos.</p>
+    </div>
+    <p class="foot">Guía gratuita de EasyRobots · @easyrobots.ai · Las funciones y menús de Claude pueden cambiar con el tiempo; si no encuentras algo, búscalo en su ayuda o pregúntaselo al propio Claude.</p>
+  </section>
+
+</div>
+</body>
+</html>
