@@ -5,21 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tu asistente de IA en 5 pasos · EasyRobots</title>
 <meta name="description" content="Guía gratuita: los 5 pasos para montar tu asistente de IA con Claude sin que se te caiga. Conectores, skills, tu propia web, el equipo de agentes y la memoria en GitHub, con prompts para copiar.">
-<!-- 2026-12-01 (Anais): rehecha en claro. La version oscura le parecia "todo
-     negro" y las guias moradas de antes, "dibujo animado". Papel, tinta azul
-     marino y el azul electrico de la marca solo como acento. Sin PDF: es solo web. -->
+<!-- 2026-12-01 (Anais): ni la version negra original ("todo negro") ni una
+     clara de papel le gustaron, y las guias moradas le parecen "dibujo animado".
+     Pidio azul nocturno con toques de azul electrico, sin que se vea negra.
+     Sin PDF: es solo web. -->
 <style>
   @font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-latin-wght-normal.woff2) format('woff2')}
   @font-face{font-family:'Fraunces';font-style:italic;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-latin-wght-italic.woff2) format('woff2')}
   @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-400-latin.woff2) format('woff2')}
   @font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/plus-jakarta-sans-600-latin.woff2) format('woff2')}
+  /* Azul nocturno, no negro: el fondo es marino (#0D1F42) y lo iluminan dos
+     halos de azul electrico. Las tarjetas son un punto mas claras que el fondo. */
   :root{
-    --papel:#F7F6F2; --blanco:#FFFFFF; --tinta:#0E1A2E; --tinta-2:#4F5A6B;
-    --linea:#E2E0D8; --azul:#1F5FE0; --azul-suave:#EAF0FD; --verde:#1F6B4F; --verde-suave:#E6F1EB;
-    --codigo:#F1EFE8;
+    --papel:#0D1F42; --blanco:#14295A; --tinta:#EEF3FC; --tinta-2:#A9B9D8;
+    --linea:rgba(132,168,255,.20); --azul:#4C8DFF; --azul-suave:rgba(47,111,255,.16); --verde:#4FD1A5; --verde-suave:rgba(79,209,165,.12);
+    --codigo:#0B1936;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--papel);color:var(--tinta);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;line-height:1.65}
+  html{background:var(--papel)}
+  body{margin:0;color:var(--tinta);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;line-height:1.65;
+       background:
+         radial-gradient(900px 600px at 85% -5%, rgba(47,111,255,.38), transparent 60%),
+         radial-gradient(700px 500px at -10% 40%, rgba(47,111,255,.18), transparent 60%),
+         linear-gradient(180deg,#102552 0%,var(--papel) 45%,#0B1A38 100%);
+       background-attachment:fixed}
   a{color:var(--azul)}
   .wrap{max-width:760px;margin:0 auto;padding:0 24px}
   .nav-guias{display:flex;gap:10px 18px;align-items:center;padding:18px 0;font-size:.9em;border-bottom:1px solid var(--linea)}
@@ -44,7 +53,8 @@
   .indice span.d{color:var(--tinta-2)}
   .indice li.destacado .n::after{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--azul);margin-left:6px;vertical-align:middle}
 
-  section.paso{background:var(--blanco);border:1px solid var(--linea);border-radius:18px;padding:40px 44px;margin:0 0 28px}
+  section.paso{background:linear-gradient(180deg,rgba(28,56,120,.72),rgba(20,41,90,.72));border:1px solid var(--linea);border-radius:18px;padding:40px 44px;margin:0 0 28px;
+               box-shadow:0 0 0 1px rgba(76,141,255,.06),0 24px 60px -30px rgba(47,111,255,.45)}
   ol,ul{margin:6px 0 16px;padding-left:22px}
   li{margin-bottom:8px}
   .caja{border-radius:12px;padding:16px 20px;margin:18px 0;font-size:15px}
@@ -58,18 +68,18 @@
       font-family:ui-monospace,'SFMono-Regular',Consolas,monospace;font-size:13.5px;line-height:1.6;color:var(--tinta);
       white-space:pre-wrap;word-break:break-word}
   code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:var(--codigo);padding:1px 6px;border-radius:5px}
-  .boton{display:inline-block;font-size:.92em;font-weight:600;background:var(--tinta);color:#fff;padding:1px 8px;border-radius:6px;white-space:nowrap}
+  .boton{display:inline-block;font-size:.92em;font-weight:600;background:#2F6BFF;color:#fff;padding:1px 8px;border-radius:6px;white-space:nowrap}
   .gratis{display:inline-block;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:1px;padding:3px 8px;border-radius:6px;background:var(--verde-suave);color:var(--verde);vertical-align:middle;margin-left:6px}
   .tabla{overflow-x:auto;margin:10px 0 16px}
   table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
   th,td{border:1px solid var(--linea);padding:10px 12px;text-align:left;vertical-align:top}
-  th{background:var(--papel);font-weight:600}
+  th{background:rgba(47,111,255,.18);font-weight:600}
   td.vacia{height:36px}
 
   .cierre{padding:20px 0 40px}
-  .cta{background:var(--tinta);color:#fff;border-radius:18px;padding:30px 32px;margin-top:22px}
+  .cta{background:linear-gradient(135deg,#1F5FE0 0%,#2F7BFF 100%);color:#fff;border-radius:18px;padding:30px 32px;margin-top:22px;box-shadow:0 20px 50px -20px rgba(47,111,255,.7)}
   .cta h3{color:#fff;margin:0 0 8px}
-  .cta p{margin:0;color:#D5DBE6}
+  .cta p{margin:0;color:#E6EEFF}
   .pie{color:var(--tinta-2);font-size:13px;margin-top:28px}
   .er-legal{text-align:center;font-size:13px;padding:18px 16px 28px;color:var(--tinta-2)}
   .er-legal a{color:inherit}
