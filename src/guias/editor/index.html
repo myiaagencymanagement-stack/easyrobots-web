@@ -3,15 +3,42 @@
 <head>
     <meta charset="UTF-8">
   <!-- Lead magnet del reel "Tutorial Claude editor" (palabra EDITOR, 2026-11-19).
+       2026-12-02: + seccion "10 efectos" y kit-efectos-claude.zip (reel "5 efectos de Claude", misma palabra EDITOR).
        Mismo formato que el resto de guias (Anais: "parece una landing, no una guia").
        Sin detalles tecnicos: Claude Code instala lo que falte. Indexable como las demas. -->
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://easyrobots-ai.cloud/guias/editor/">
-  <meta name="description" content="Guía y kit gratis para que Claude Code edite tus reels: subtítulos palabra a palabra, zooms en los cortes, gancho y música que baja sola. Aprende tu estilo vídeo a vídeo.">
+  <meta name="description" content="Guía y kits gratis para que Claude Code edite tus reels: subtítulos palabra a palabra, zooms, gancho, música que baja sola y 10 efectos (chat de Claude, texto detrás de ti, vídeos en 3D, cristal y neón).">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guía Editor de Reels con Claude | EasyRobots</title>
     <!-- 2026-12-01 (Anais): formato dorado de la guia de Skills, compartido. -->
     <link rel="stylesheet" href="/guias/guias-dorado.css">
+    <style>
+      /* Extra de efectos (2026-12-02) */
+      .fx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:16px}
+      .fx{background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+      .fx-media{background:#0a0907;aspect-ratio:9/12;display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--rule)}
+      .fx-media video{width:100%;height:100%;object-fit:cover;display:block}
+      .fx-wide video{object-fit:contain}
+      .fx-body{padding:14px 16px 6px;display:flex;flex-direction:column;flex:1}
+      .fx-num{font-family:var(--display);color:var(--gold);font-size:1.3rem;line-height:1;font-weight:600}
+      .fx h4{font-family:var(--display);font-weight:500;color:var(--head);font-size:1.18rem;line-height:1.2;margin:6px 0 6px}
+      .fx p{font-size:14px;color:var(--text);margin:0 0 4px}
+      .fx-prompt{margin:10px 0 10px;padding:10px 12px}
+      .fx-prompt .shortcut-title{margin-bottom:0;font-size:13px;color:var(--gold)}
+      .fx-prompt .shortcut-top{margin-bottom:8px}
+      .fx-prompt .shortcut-content{font-size:12.5px;padding:10px 12px}
+      .fx-prompt .copy{min-height:30px;padding:4px 12px;font-size:13px}
+      /* Botones de descarga y aviso de navegador interno (se perdieron al pasar al formato dorado el 01/12) */
+      .descarga{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 8px}
+      .btn-dl{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#17150f;font-weight:800;text-decoration:none;padding:13px 22px;border-radius:999px;font-size:15px;box-shadow:0 8px 24px rgba(245,196,67,.18)}
+      .btn-dl:hover,.btn-dl:focus-visible{background:#ffd567}
+      .btn-sec,.iab-btn{font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--gold);padding:11px 18px;border-radius:999px;text-decoration:none}
+      .iab{background:rgba(245,196,67,.08);border:1px solid rgba(245,196,67,.35);border-radius:12px;padding:14px 18px;margin:18px 0 0;color:var(--head);font-size:15px}
+      .iab p{margin:0 0 8px}
+      .iab-b{display:flex;flex-wrap:wrap;gap:10px}
+      .iab-btn:not(.sec){background:var(--gold);color:#17150f}
+    </style>
 </head>
 <body>
     <div class="container">
@@ -33,7 +60,7 @@
         <!-- Header -->
         <div class="header">
             <h1>Editor de Reels con Claude</h1>
-            <p>Claude edita tus reels y aprende tu estilo vídeo a vídeo</p>
+            <p>Claude edita tus reels, aprende tu estilo vídeo a vídeo y les pone efectos como los de nuestro reel</p>
             <span class="badge">⏱️ Tiempo de implementación: 5 minutos (el resto lo instala Claude solo)</span>
         </div>
 
@@ -45,6 +72,7 @@
             <a href="#paso3" class="nav-link">Paso 3: Primer prompt</a>
             <a href="#paso4" class="nav-link">Paso 4: Tu vídeo</a>
             <a href="#paso5" class="nav-link">Paso 5: Que mejore</a>
+            <a href="#efectos" class="nav-link">✦ 10 efectos</a>
             <a href="#musica" class="nav-link">Música</a>
         </div>
 
@@ -231,6 +259,201 @@ Apúntalo en ESTILO.md para los próximos vídeos.</div>
                 </div>
             </div>
 
+            <!-- EFECTOS (2026-12-02, reel «5 efectos de Claude»): HyperFrames + kit de efectos -->
+            <div class="step" id="efectos">
+                <div class="step-header">
+                    <div class="step-number">✦</div>
+                    <div>
+                        <h3>Extra: 10 efectos para tus reels</h3>
+                        <div class="step-subtitle">Los del reel y 5 más · los pone Claude, tú solo se lo pides</div>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <p>Estos efectos los hace <strong>HyperFrames</strong>, el editor de vídeo gratis de HeyGen que se maneja desde Claude Code. Se instala una vez y luego le pides cada efecto con una frase.</p>
+
+                    <div class="shortcut">
+                        <div class="shortcut-top">
+                            <div class="shortcut-title">A · Instala HyperFrames (una sola vez)</div>
+                            <button class="copy" type="button" data-target="hf1">Copiar</button>
+                        </div>
+                        <div class="shortcut-content" id="hf1">/plugin marketplace add heygen-com/hyperframes
+/plugin install hyperframes@hyperframes</div>
+                    </div>
+                    <p class="nota">Escribe esas dos líneas en Claude Code, una detrás de otra, y luego ciérralo y vuelve a abrirlo. Si te pide permiso para instalar algo, dile que sí.</p>
+
+                    <p style="margin-top:22px"><strong>B · Descarga el kit de efectos.</strong> Trae los 5 efectos del reel ya montados (el chat de Claude, el texto detrás, la órbita 3D, el cristal y el neón). Descomprímelo, abre Claude Code dentro de la carpeta <strong>kit-efectos-claude</strong> y pega el prompt de abajo.</p>
+                    <div class="descarga">
+                        <a class="btn-dl" href="/guias/editor/kit-efectos-claude.zip" download>⬇ Descargar el kit de efectos (.zip)</a>
+                        <button type="button" class="btn-sec" data-copiar-url>Copiar enlace para el ordenador</button>
+                    </div>
+                    <div class="shortcut">
+                        <div class="shortcut-top">
+                            <div class="shortcut-title">Prompt · Pon los efectos en mi vídeo</div>
+                            <button class="copy" type="button" data-target="hf2">Copiar</button>
+                        </div>
+                        <div class="shortcut-content" id="hf2">Pon los efectos de este kit en mi vídeo: "RUTA\DE\TU\VIDEO.mp4"
+Lee CLAUDE.md. Transcribe el vídeo y coloca cada efecto justo cuando lo menciono o donde mejor quede.
+Cambia los textos de los efectos por los de mi tema. Pídeme permiso antes de instalar nada,
+enséñame capturas de cada efecto antes del render y al final renderiza el vídeo.</div>
+                    </div>
+
+                    <p style="margin-top:22px"><strong>C · O pídelos de uno en uno.</strong> Cambia lo que va con «___» por tus palabras y pégaselo a Claude con tu vídeo.</p>
+                    <div class="fx-grid">
+                    <article class="fx">
+                        <div class="fx-media"><video src="/guias/editor/efectos/chat-claude.mp4" poster="/guias/editor/efectos/chat-claude.jpg" muted loop playsinline preload="none" aria-label="Ejemplo: Chat de Claude"></video></div>
+                        <div class="fx-body">
+                            <div class="fx-num">01</div>
+                            <h4>Chat de Claude</h4>
+                            <p>Se abre el chat de Claude en el móvil, se toca enviar y tu vídeo sale de la tarjeta a pantalla completa.</p>
+                            <div class="shortcut fx-prompt">
+                                <div class="shortcut-top">
+                                    <div class="shortcut-title">Prompt</div>
+                                    <button class="copy" type="button" data-target="fx1">Copiar</button>
+                                </div>
+                                <div class="shortcut-content" id="fx1">Al final de mi primera frase mete la pantalla del chat de Claude: que se vea escrito «Hazme los efectos», que se toque enviar y que mi vídeo salga de la tarjeta del chat a pantalla completa. Usa el bloque claude-exchange en modo rápido.</div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="fx">
+                        <div class="fx-media"><video src="/guias/editor/efectos/texto-detras.mp4" poster="/guias/editor/efectos/texto-detras.jpg" muted loop playsinline preload="none" aria-label="Ejemplo: Texto detrás de ti"></video></div>
+                        <div class="fx-body">
+                            <div class="fx-num">02</div>
+                            <h4>Texto detrás de ti</h4>
+                            <p>Una palabra gigante que queda por detrás de tu cabeza. Claude te recorta del fondo solo.</p>
+                            <div class="shortcut fx-prompt">
+                                <div class="shortcut-top">
+                                    <div class="shortcut-title">Prompt</div>
+                                    <button class="copy" type="button" data-target="fx2">Copiar</button>
+                                </div>
+                                <div class="shortcut-content" id="fx2">Cuando diga «___», pon la palabra «___» gigante por detrás de mí. Recórtame del fondo solo en ese tramo.</div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="fx">
+                        <div class="fx-media"><video src="/guias/editor/efectos/orbita-3d.mp4" poster="/guias/editor/efectos/orbita-3d.jpg" muted loop playsinline preload="none" aria-label="Ejemplo: Tus vídeos girando en 3D"></video></div>
+                        <div class="fx-body">
+                            <div class="fx-num">03</div>
+                            <h4>Tus vídeos girando en 3D</h4>
+                            <p>Varios vídeos dan vueltas a tu alrededor, pasando por delante y por detrás de ti.</p>
+                            <div class="shortcut fx-prompt">
+                                <div class="shortcut-top">
+                                    <div class="shortcut-title">Prompt</div>
+                                    <button class="copy" type="button" data-target="fx3">Copiar</button>
+                                </div>
+                                <div class="shortcut-content" id="fx3">Cuando diga «___», haz girar 6 vídeos en 3D alrededor de mí, que pasen por delante y por detrás. Si no te paso vídeos, usa trozos del mío.</div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="fx">
+                        <div class="fx-media"><video src="/guias/editor/efectos/cristal.mp4" poster="/guias/editor/efectos/cristal.jpg" muted loop playsinline preload="none" aria-label="Ejemplo: Tarjetas de cristal"></video></div>
+                        <div class="fx-body">
+                            <div class="fx-num">04</div>
+                            <h4>Tarjetas de cristal</h4>
+                            <p>Tres tarjetas translúcidas como los widgets del móvil, con datos que suben y flotan.</p>
+                            <div class="shortcut fx-prompt">
+                                <div class="shortcut-top">
+                                    <div class="shortcut-title">Prompt</div>
+                                    <button class="copy" type="button" data-target="fx4">Copiar</button>
+                                </div>
+                                <div class="shortcut-content" id="fx4">Cuando diga «___», saca 3 tarjetas de cristal tipo widget del móvil con estos textos: «___», «___» y «___». Que no me tapen la cara.</div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="fx">
+                        <div class="fx-media"><video src="/guias/editor/efectos/foco-neon.mp4" poster="/guias/editor/efectos/foco-neon.jpg" muted loop playsinline preload="none" aria-label="Ejemplo: Foco y palabra en neón"></video></div>
+                        <div class="fx-body">
+                            <div class="fx-num">05</div>
+                            <h4>Foco y palabra en neón</h4>
+                            <p>Se oscurece todo menos tu cara y se enciende una palabra en neón con parpadeo.</p>
+                            <div class="shortcut fx-prompt">
+                                <div class="shortcut-top">
+                                    <div class="shortcut-title">Prompt</div>
+                                    <button class="copy" type="button" data-target="fx5">Copiar</button>
+                                </div>
+                                <div class="shortcut-content" id="fx5">Cuando diga «___», oscurece todo menos mi cara, como si me iluminara un foco, y enciende la palabra «___» en neón debajo de mí.</div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="fx">
+                        <div class="fx-media"><video src="/guias/editor/efectos/seguir-instagram.mp4" poster="/guias/editor/efectos/seguir-instagram.jpg" muted loop playsinline preload="none" aria-label="Ejemplo: Botón de seguir de Instagram"></video></div>
+                        <div class="fx-body">
+                            <div class="fx-num">06</div>
+                            <h4>Botón de seguir de Instagram</h4>
+                            <p>La tarjeta de tu perfil con el botón de seguir que se pulsa solo. Ideal para el cierre.</p>
+                            <div class="shortcut fx-prompt">
+                                <div class="shortcut-top">
+                                    <div class="shortcut-title">Prompt</div>
+                                    <button class="copy" type="button" data-target="fx6">Copiar</button>
+                                </div>
+                                <div class="shortcut-content" id="fx6">Al final del vídeo mete el botón de seguir de Instagram con mi cuenta @___. Usa el bloque instagram-follow.</div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="fx">
+                        <div class="fx-media"><video src="/guias/editor/efectos/notificaciones.mp4" poster="/guias/editor/efectos/notificaciones.jpg" muted loop playsinline preload="none" aria-label="Ejemplo: Cascada de notificaciones"></video></div>
+                        <div class="fx-body">
+                            <div class="fx-num">07</div>
+                            <h4>Cascada de notificaciones</h4>
+                            <p>Notificaciones del móvil que van cayendo una encima de otra.</p>
+                            <div class="shortcut fx-prompt">
+                                <div class="shortcut-top">
+                                    <div class="shortcut-title">Prompt</div>
+                                    <button class="copy" type="button" data-target="fx7">Copiar</button>
+                                </div>
+                                <div class="shortcut-content" id="fx7">Cuando diga «___», haz que caigan notificaciones del móvil una encima de otra con estos textos: «___», «___» y «___». Usa el bloque notification-cascade.</div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="fx">
+                        <div class="fx-media fx-wide"><video src="/guias/editor/efectos/subtitulos-karaoke.mp4" poster="/guias/editor/efectos/subtitulos-karaoke.jpg" muted loop playsinline preload="none" aria-label="Ejemplo: Subtítulos karaoke"></video></div>
+                        <div class="fx-body">
+                            <div class="fx-num">08</div>
+                            <h4>Subtítulos karaoke</h4>
+                            <p>Subtítulos en pastilla que iluminan cada palabra justo cuando la dices.</p>
+                            <div class="shortcut fx-prompt">
+                                <div class="shortcut-top">
+                                    <div class="shortcut-title">Prompt</div>
+                                    <button class="copy" type="button" data-target="fx8">Copiar</button>
+                                </div>
+                                <div class="shortcut-content" id="fx8">Ponme subtítulos tipo karaoke en pastilla: que se ilumine cada palabra cuando la digo y que no me tapen la cara. Usa el componente caption-pill-karaoke.</div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="fx">
+                        <div class="fx-media fx-wide"><video src="/guias/editor/efectos/barrido-rapido.mp4" poster="/guias/editor/efectos/barrido-rapido.jpg" muted loop playsinline preload="none" aria-label="Ejemplo: Barrido rápido entre tomas"></video></div>
+                        <div class="fx-body">
+                            <div class="fx-num">09</div>
+                            <h4>Barrido rápido entre tomas</h4>
+                            <p>Transición con movimiento de cámara rápido y desenfoque al cambiar de toma.</p>
+                            <div class="shortcut fx-prompt">
+                                <div class="shortcut-top">
+                                    <div class="shortcut-title">Prompt</div>
+                                    <button class="copy" type="button" data-target="fx9">Copiar</button>
+                                </div>
+                                <div class="shortcut-content" id="fx9">En cada cambio de toma mete una transición de barrido rápido. Usa el bloque whip-pan.</div>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="fx">
+                        <div class="fx-media fx-wide"><video src="/guias/editor/efectos/camara-rec.mp4" poster="/guias/editor/efectos/camara-rec.jpg" muted loop playsinline preload="none" aria-label="Ejemplo: Visor de cámara REC"></video></div>
+                        <div class="fx-body">
+                            <div class="fx-num">10</div>
+                            <h4>Visor de cámara REC</h4>
+                            <p>Encima de tu vídeo, el visor de una cámara antigua con REC, batería y contador.</p>
+                            <div class="shortcut fx-prompt">
+                                <div class="shortcut-top">
+                                    <div class="shortcut-title">Prompt</div>
+                                    <button class="copy" type="button" data-target="fx10">Copiar</button>
+                                </div>
+                                <div class="shortcut-content" id="fx10">Pon encima de mi vídeo un visor de cámara con REC, batería y contador, durante los primeros segundos. Usa el bloque camcorder-hud.</div>
+                            </div>
+                        </div>
+                    </article>
+                    </div>
+                    <p class="nota" style="margin-top:14px">Los efectos 6 a 10 salen del catálogo gratis de HyperFrames, con más de 400 efectos: pídele a Claude «enséñame efectos de HyperFrames para vídeos a cámara» y elige.</p>
+                </div>
+            </div>
+
             <!-- Musica -->
             <div class="step" id="musica">
                 <div class="step-header">
@@ -290,6 +513,10 @@ Apúntalo en ESTILO.md para los próximos vídeos.</div>
                 <div class="checkbox-item">
                     <input type="checkbox" id="check6">
                     <label for="check6">Le he dicho qué me ha gustado y qué no con el tercer prompt</label>
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="check7">
+                    <label for="check7">He instalado HyperFrames y he puesto mi primer efecto</label>
                 </div>
             </div>
 
@@ -369,6 +596,19 @@ Apúntalo en ESTILO.md para los próximos vídeos.</div>
         'Pulsa Abrir en Chrome y descárgalo desde allí, o copia el enlace y ábrelo en tu ordenador.';
     }
     box.hidden = false;
+  })();
+
+  // Videos de los efectos: solo se cargan y reproducen cuando se ven en pantalla.
+  (function () {
+    var vids = document.querySelectorAll('.fx-media video');
+    if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.play && v.play().catch(function(){}); }); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { v.play().catch(function(){}); } else { v.pause(); }
+      });
+    }, { rootMargin: '150px' });
+    vids.forEach(function (v) { io.observe(v); });
   })();
 </script>
 </body>
