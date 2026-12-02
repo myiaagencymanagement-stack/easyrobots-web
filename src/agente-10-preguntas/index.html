@@ -213,13 +213,6 @@ footer a{color:var(--gris-n2)}footer a:hover{color:#fff}
 <div class="cint">AGENTE 10 PREGUNTAS</div>
 <h1>Deja de contestar <span>las mismas preguntas</span> cada día</h1>
 <p class="sub">Tu agente responde precios, horarios y condiciones por ti. Tú solo apareces cuando hay alguien listo para comprar.</p>
-<!-- BLACK FRIDAY (2026-11-20, Anais): oferta por tiempo limitado, fuera del catalogo. Contador hasta el 1/12 a las 23:59.
-     El bonus ya no es sorpresa (2026-11-27, Anais): 189 € descontados del pago inicial de un producto AURA o pieza suelta en 60 dias; no vale para las otras ofertas de Black Friday. Al terminar la promo, quitar este bloque y su estilo y script del final. -->
-<div class="bf" id="bf" data-fin="2026-12-01T23:59:59+01:00">
-<div class="bf-cab"><span class="bf-tag">OFERTA BLACK FRIDAY</span><span class="bf-txt">Por tiempo limitado. No está en el catálogo.</span></div>
-<div class="bf-cuenta" aria-live="polite"><div><b data-u="d">--</b><span>días</span></div><div><b data-u="h">--</b><span>horas</span></div><div><b data-u="m">--</b><span>min</span></div><div><b data-u="s">--</b><span>seg</span></div></div>
-<p class="bf-bonus"><b>+ BONUS: tus 189 € no se pierden.</b> Si en los 60 días siguientes contratas un <a href="/black-friday/#aura" style="color:inherit;text-decoration:underline">producto de la gama AURA</a> o una <a href="/black-friday/#piezas" style="color:inherit;text-decoration:underline">pieza suelta</a> (por ejemplo, un agente que contesta, agenda y hace seguimiento a tus clientes), te descontamos los 189 € enteros del pago inicial.</p>
-</div>
 <div class="hero-compra">
 <div class="precio"><b>189 €</b><span>puesta en marcha y primer mes incluidos · sin permanencia</span></div>
 <a class="btn btn-cian" href="#pago">Quiero mi Agente 10 Preguntas</a>
@@ -344,7 +337,6 @@ footer a{color:var(--gris-n2)}footer a:hover{color:#fff}
 <div class="hoy">Hoy</div>
 <div class="grande">189 €</div>
 <div class="det">Puesta en marcha, primer mes y bonos incluidos · Sin permanencia</div>
-<div class="det"><b>+ Bonus:</b> si en 60 días contratas un <a href="/black-friday/#aura" style="color:inherit;text-decoration:underline">producto de la gama AURA</a> o una <a href="/black-friday/#piezas" style="color:inherit;text-decoration:underline">pieza suelta</a>, te descontamos estos 189 € del pago inicial.</div>
 <!-- La cuota se dice aqui, junto al precio, y no solo en las condiciones: si no, 189 € se lee como "para siempre". -->
 <p class="ancla">El segundo mes también es gratis. Desde el tercero, el agente sigue funcionando por 50 €/mes, con 1.000 mensajes al mes incluidos. Sin permanencia.</p>
 <!-- PAGO: sustituir el href por el enlace de pago real. data-pago marca los botones de compra. -->
@@ -415,34 +407,5 @@ EasyRobots · Agente 10 Preguntas<br>
 })();
 </script>
 <script src="/js/dudas.js" defer></script>
-<style>
-.bf{display:flex;flex-direction:column;gap:14px;max-width:720px;padding:20px 22px;background:rgba(34,211,238,.06);border:1px dashed var(--cian);border-radius:14px}
-.bf-cab{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-.bf-tag{padding:5px 12px;border-radius:999px;background:var(--cian);color:var(--noche);font-size:12px;font-weight:800;letter-spacing:.12em}
-.bf-txt{font-size:15px;font-weight:600;color:#fff}
-.bf-cuenta{display:flex;gap:10px}
-.bf-cuenta div{min-width:72px;padding:10px 6px 8px;background:var(--tarjeta-n);border:1px solid var(--borde-n);border-radius:12px;text-align:center}
-.bf-cuenta b{display:block;font-size:30px;line-height:1;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
-.bf-cuenta span{display:block;margin-top:5px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris-n2)}
-.bf-bonus{font-size:15px;line-height:1.5;color:var(--gris-n)}
-.bf-bonus b{color:var(--cian)}
-@media (max-width:620px){.bf{padding:16px}.bf-cuenta div{min-width:0;flex:1}.bf-cuenta b{font-size:24px}}
-</style>
-<script>
-(function () {
-  var caja = document.getElementById('bf');
-  if (!caja) return;
-  var fin = new Date(caja.getAttribute('data-fin')).getTime(), cuenta = caja.querySelector('.bf-cuenta'), el = {};
-  ['d', 'h', 'm', 's'].forEach(function (u) { el[u] = caja.querySelector('[data-u="' + u + '"]'); });
-  function dos(n) { return (n < 10 ? '0' : '') + n; }
-  function pintar() {
-    var r = Math.max(0, Math.floor((fin - Date.now()) / 1000));
-    if (r === 0) { caja.style.display = 'none'; clearInterval(t); return; }
-    el.d.textContent = Math.floor(r / 86400); el.h.textContent = dos(Math.floor(r % 86400 / 3600));
-    el.m.textContent = dos(Math.floor(r % 3600 / 60)); el.s.textContent = dos(r % 60);
-  }
-  var t = setInterval(pintar, 1000); pintar();
-})();
-</script>
 </body>
 </html>
