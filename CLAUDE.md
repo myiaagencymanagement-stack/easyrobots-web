@@ -20,7 +20,7 @@ publica al empujar a `main`. Reorganizado el 2026-11-24: este archivo guarda sol
 | `/clinicas/` | Página única de clínicas. `/clinicas/whatsapp/`, `/clinicas/llamadas/`, `/estetica/`, `/agente-de-voz/` y `/dental/` redirigen aquí (con UTM) |
 | `/inmobiliarias/`, `/concesionarios/`, `/ecommerce/`, `/coaching/` | Landings de nicho, indexables, con precios (gama AURA desde el 08/11) |
 | `/aura-business/`, `/aura-setter/` | Producto, `noindex`. Sin detallar funciones del CRM (se explican en llamada) |
-| `/black-friday/` | Catálogo de Black Friday, hasta el 01/12 |
+| `/black-friday/` | Catálogo (Black Friday terminado; el 02/12 se quitó todo lo de la promo, la URL sigue pendiente de decidir) |
 | `/reactivador-flash/`, `/agente-10-preguntas/`, `/agente-secretaria/` | Ofertas de pago con su `/gracias/`, `noindex`. Los botones `data-pago` llevan a Stripe. `/agente-primera-linea/` y `/presupuestos-y-papeles/` son nombres viejos que redirigen |
 | `/condiciones-productos/` | Condiciones v2 de todo el catálogo |
 | `/privacy.html`, `/impressum.html` | Legal (hechos; la dirección de Hamburgo va solo ahí, nunca en pies ni JSON-LD) |
