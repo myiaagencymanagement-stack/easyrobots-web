@@ -84,10 +84,11 @@ button.ver{background:none;border:0;padding:0;font:inherit;font-weight:700;curso
 
 /* Piezas: mas pequenas, en una franja */
 .piezas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.pz{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:8px;padding:20px;background:#fff;border:1px solid var(--borde-c);border-radius:14px}
+.pz{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:8px;padding:20px;background:#fff;border:1px solid var(--borde-c);border-radius:14px}
 .pz h3{font-size:17px;line-height:1.35;font-weight:700;color:var(--noche)}
 .pz b{font-size:20px;color:var(--noche)}
 .pz span{font-size:13px;color:var(--gris)}
+.pz .ver{font-size:14.5px;color:var(--noche);align-self:end}
 .nota{font-size:15px;line-height:1.55;color:var(--gris)}
 
 /* Cierre */
@@ -163,6 +164,7 @@ h1 em,h2 em{font-style:italic}
 </div>
 </section>
 
+<!-- 2026-12-07 (Anais): fuera todos los precios de la web; solo los productos de entrada los ensenan, y en su propia pagina. -->
 <section id="agentes" class="sec clara">
 <div class="in">
 <div class="cab">
@@ -175,7 +177,6 @@ h1 em,h2 em{font-style:italic}
 <div class="etq"><span class="nom">REACTIVADOR FLASH</span></div>
 <h3>Tus clientes de hace meses vuelven a escribirte</h3>
 <p>Una campaña de WhatsApp a 400 de tus contactos dormidos. Recibes las respuestas, la lista de recuperados y un informe de qué grupos reaccionaron mejor.</p>
-<div class="precio"><s>Valor 533 €</s><b>157 €</b></div>
 <a class="ver" href="/reactivador-flash/">Ver el producto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
 </article>
 
@@ -183,7 +184,6 @@ h1 em,h2 em{font-style:italic}
 <div class="etq"><span class="nom">AGENTE 10 PREGUNTAS</span></div>
 <h3>Deja de contestar las mismas preguntas cada día</h3>
 <p>Tu agente responde precios, horarios y condiciones por ti. Tú solo apareces cuando hay alguien listo para comprar.</p>
-<div class="precio"><s>Valor 511 €</s><b>189 €</b></div>
 <a class="ver" href="/agente-10-preguntas/">Ver el producto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
 </article>
 
@@ -191,7 +191,6 @@ h1 em,h2 em{font-style:italic}
 <div class="etq"><span class="nom">AGENTE SECRETARIA</span></div>
 <h3>Presupuestos con un audio y tus papeles listos para tu gestoría</h3>
 <p>Hablas y el presupuesto sale hecho. Reenvías tus tickets y facturas y quedan ordenados para tu gestoría.</p>
-<div class="precio"><s>Valor 727 €</s><b>199 €</b></div>
 <a class="ver" href="/agente-secretaria/">Ver el producto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
 </article>
 
@@ -213,7 +212,6 @@ h1 em,h2 em{font-style:italic}
 <div class="nom">AURA BUSINESS</div>
 <h3>Automatización del embudo de ventas y captación de clientes</h3>
 <p>Automatizamos tu embudo de punta a punta: desde que alguien ve tu anuncio hasta que reserva, compra y vuelve. Incluye todo lo de AURA Setter.</p>
-<div class="precio"><b>Desde 3.000 €</b><span>Mantenimiento desde 150 €/mes · Sin permanencia</span></div>
 <a class="ver" href="/aura-business/">Ver detalles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
 </article>
 
@@ -221,7 +219,6 @@ h1 em,h2 em{font-style:italic}
 <div class="nom">AURA SETTER</div>
 <h3>Agente de IA para WhatsApp, Instagram y email</h3>
 <p>Responde al momento, detecta quién tiene interés de verdad, agenda la cita, la recuerda y recupera a los clientes que dejaron de venir.</p>
-<div class="precio"><b>Desde 2.000 €</b><span>Mantenimiento desde 150 €/mes · Sin permanencia</span></div>
 <a class="ver" href="/aura-setter/">Ver detalles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
 </article>
 
@@ -229,8 +226,7 @@ h1 em,h2 em{font-style:italic}
 <div class="nom">AURA COMMERCE</div>
 <h3>Agentes de IA para tiendas online</h3>
 <p>Atiende a tus clientes en la web, resuelve pedidos, envíos y devoluciones, actualiza tu stock, recuerda la recompra y hace la postventa.</p>
-<div class="precio"><b>Desde 899 €</b><span>Mantenimiento desde 97 €/mes · Sin permanencia</span></div>
-<a class="ver" href="/ecommerce/">Ver detalles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+<a class="ver" href="#hablemos" data-cal>Reserva tu auditoría gratuita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
 </article>
 
 <!-- Flux no tiene pagina propia (cada caso es distinto): va directo a la llamada, como en la home. -->
@@ -238,8 +234,7 @@ h1 em,h2 em{font-style:italic}
 <div class="nom">AURA FLUX</div>
 <h3>Automatización de procesos a medida</h3>
 <p>Presupuestos que se generan y se envían solos, facturas que se gestionan solas, tareas y avisos que ocurren sin intervención manual.</p>
-<div class="precio"><b>Desde 1.000 €</b><span>Mantenimiento desde 150 €/mes · Sin permanencia</span></div>
-<a class="ver" href="#hablemos" data-cal>Reservar la llamada <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+<a class="ver" href="#hablemos" data-cal>Reserva tu auditoría gratuita <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
 </article>
 
 </div>
@@ -254,10 +249,10 @@ h1 em,h2 em{font-style:italic}
 <p>También van con llamada.</p>
 </div>
 <div class="piezas">
-<div class="pz"><h3>Agente de IA para atención al cliente y ventas</h3><b>Desde 500 €</b><span>Mantenimiento desde 50 €/mes</span></div>
-<div class="pz"><h3>Agente de voz con IA</h3><b>Desde 500 €</b><span>Mantenimiento desde 50 €/mes</span></div>
-<div class="pz"><h3>Agente de IA para Instagram</h3><b>Desde 500 €</b><span>Mantenimiento desde 97 €/mes</span></div>
-<div class="pz"><h3>Agente web vendedor</h3><b>Desde 495 €</b><span>Mantenimiento desde 97 €/mes</span></div>
+<div class="pz"><h3>Agente de IA para atención al cliente y ventas</h3><a class="ver" href="#hablemos" data-cal>Reserva tu auditoría gratuita</a></div>
+<div class="pz"><h3>Agente de voz con IA</h3><a class="ver" href="#hablemos" data-cal>Reserva tu auditoría gratuita</a></div>
+<div class="pz"><h3>Agente de IA para Instagram</h3><a class="ver" href="#hablemos" data-cal>Reserva tu auditoría gratuita</a></div>
+<div class="pz"><h3>Agente web vendedor</h3><a class="ver" href="#hablemos" data-cal>Reserva tu auditoría gratuita</a></div>
 </div>
 <p class="nota">Todo sin permanencia. Lo que va fuera de cada producto se presupuesta aparte.</p>
 </div>
@@ -276,7 +271,7 @@ h1 em,h2 em{font-style:italic}
 <p>Somos dos hermanos, Anaís y Guillermo, y somos las personas que diseñan, construyen y mantienen tu sistema. Si algo no va, nos escribes a nosotros. Cada producto tiene su garantía, con las condiciones completas en su página.</p>
 </div>
 </div>
-<div class="eqg-gar eqg-gar-cat"><div class="eqg-g"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Reactivador Flash</h3><p>Si por cualquier motivo ajeno a ti no podemos lanzar tu campaña, te devolvemos los 157 € íntegros.</p></div></div><div class="eqg-g"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Agente 10 Preguntas</h3><p>Si no podemos dejar tu agente funcionando por motivos ajenos a ti, te devolvemos el 100 % de tu dinero. Y si contradice la información que nos diste, lo corregimos gratis.</p></div></div><div class="eqg-g"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Agente Secretaria</h3><p>Si en 72 horas desde que tenemos tus datos y accesos no hemos dejado tu bot y tu CRM funcionando por un motivo ajeno a ti, te devolvemos los 199 € completos.</p></div></div><div class="eqg-g"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Gama AURA y piezas</h3><p>14 días desde la instalación para comprobarlo: si no hace lo que hemos definido, te devolvemos el dinero.</p></div></div></div>
+<div class="eqg-gar eqg-gar-cat"><div class="eqg-g"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Reactivador Flash</h3><p>Si por cualquier motivo ajeno a ti no podemos lanzar tu campaña, te devolvemos tu dinero íntegro.</p></div></div><div class="eqg-g"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Agente 10 Preguntas</h3><p>Si no podemos dejar tu agente funcionando por motivos ajenos a ti, te devolvemos el 100 % de tu dinero. Y si contradice la información que nos diste, lo corregimos gratis.</p></div></div><div class="eqg-g"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Agente Secretaria</h3><p>Si en 72 horas desde que tenemos tus datos y accesos no hemos dejado tu bot y tu CRM funcionando por un motivo ajeno a ti, te devolvemos tu dinero completo.</p></div></div><div class="eqg-g"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Gama AURA y piezas</h3><p>14 días desde la instalación para comprobarlo: si no hace lo que hemos definido, te devolvemos el dinero.</p></div></div></div>
 </div>
 </section>
 <section id="hablemos" class="sec oscura cierre">
